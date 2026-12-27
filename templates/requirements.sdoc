@@ -1,0 +1,23 @@
+[DOCUMENT]
+TITLE: Пример документа требований (шаблон StrictDoc)
+UID: DOC-EXAMPLE
+VERSION: 0.1.0
+STATUS: Draft
+
+[REQUIREMENT]
+UID: REQ-EXAMPLE-001
+STATUS: Draft
+TITLE: Пример требования
+STATEMENT: >>>
+Система ДОЛЖНА обеспечивать <измеримое свойство> в условиях <условия>.
+<<<
+RATIONALE: >>>
+Обоснование требования и ссылка на цель/направление.
+<<<
+RELATIONS:
+
+TYPE: Parent
+VALUE: REQ-L0-000
+
+TYPE: File
+VALUE: architecture/example.md

@@ -1,0 +1,196 @@
+id: https://example.org/oksm/core
+name: oksm_core
+title: OKSM Core Schema (Omsk Kiberplan Standard for Metaprojects)
+description: >-
+  Универсальное машиночитаемое ядро стандарта OKSM (ОКСМ; ранее Metaproject Engineering, MPS):
+  базовые типы сущностей, идентификаторы, статусы жизненного цикла, provenance
+  и контролируемые связи. Профили расширяют схему, не меняя смысл базовых классов.
+license: CC-BY-4.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  oksm: https://example.org/oksm/
+  schema: https://schema.org/
+default_prefix: oksm
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Entity:
+    abstract: true
+    description: Базовая сущность метапроекта с каноническим ID и provenance.
+    slots:
+      - canonical_id
+      - kind
+      - name
+      - description
+      - status
+      - owner
+      - provenance
+      - source_ref
+  Goal:
+    is_a: Entity
+    description: Цель/миссия уровня L0.
+  RenovationDirection:
+    is_a: Entity
+    description: Направление программы/реновации уровня L1.
+    slots:
+      - code
+      - presentation_section
+      - kpi
+  Programme:
+    is_a: Entity
+    description: Крупный проект/программа/SoS уровня L2.
+    slots:
+      - directions
+      - milestones
+      - budget_ref
+  Requirement:
+    is_a: Entity
+    description: Требование в StrictDoc/ReqIF.
+    slots:
+      - requirement_uid
+      - statement
+      - rationale
+      - verified_by
+  System:
+    is_a: Entity
+    description: Система/территория/объект уровня L3.
+    slots:
+      - interfaces_with
+      - located_in
+  Asset:
+    is_a: Entity
+    description: Актив/здание/сооружение/оборудование/машина уровня L4.
+    slots:
+      - represented_by
+      - identifiers
+      - installed_at
+  Organisation:
+    is_a: Entity
+    description: Организация/учреждение.
+  Role:
+    is_a: Entity
+    description: Роль/должность/команда (без персональных данных в открытом графе).
+  Decision:
+    is_a: Entity
+    description: Архитектурное решение/ADR/change request.
+    slots:
+      - decision_status
+      - affected
+  Provenance:
+    description: Происхождение значения/утверждения.
+    slots:
+      - provenance_status
+      - provenance_source_ref
+      - provenance_note
+  Identifier:
+    description: Нативный идентификатор внешней системы (алиас canonical_id).
+    slots:
+      - scheme
+      - value
+
+slots:
+  canonical_id:
+    identifier: true
+    required: true
+    description: "Неизменяемый машинный ID вида namespace:kind:value"
+    pattern: "^[a-z][a-z0-9_-]*:[a-z][a-z0-9_-]*:[A-Za-z0-9._-]+$"
+  kind:
+    required: true
+    description: Тип сущности (Direction, Programme, Asset, ...)
+  name:
+    required: true
+    description: Человекочитаемое название
+  description:
+    description: Краткое описание
+  status:
+    range: LifecycleStatus
+    description: Статус жизненного цикла
+  lifecycle_status:
+    range: LifecycleStatus
+  decision_status:
+    range: LifecycleStatus
+  owner:
+    description: Владелец (организация/роль/идентификатор)
+  source_ref:
+    description: Ссылка на первоисточник (документ, URL, реестр)
+  provenance:
+    range: Provenance
+    inlined: true
+  provenance_status:
+    range: ProvenanceStatus
+    required: true
+  provenance_source_ref:
+    description: Ссылка на артефакт/источник provenance
+  provenance_note:
+    description: Пояснение/обоснование provenance
+  code:
+    description: Краткий код направления
+  presentation_section:
+    description: Номер раздела/пункта исходного документа (для трассировки)
+  kpi:
+    multivalued: true
+    range: string
+  directions:
+    multivalued: true
+    range: string
+    description: Список canonical_id направлений
+  milestones:
+    multivalued: true
+    range: string
+  budget_ref:
+    description: Ссылка на бюджетный контур (ERP/финсистема)
+  requirement_uid:
+    description: UID требования StrictDoc/ReqIF
+  statement:
+    description: Формулировка требования
+  rationale:
+    description: Обоснование требования
+  verified_by:
+    multivalued: true
+    range: string
+  interfaces_with:
+    multivalued: true
+    range: string
+  located_in:
+    description: Пространственный объект/участок (canonical_id или ID ГИС)
+  represented_by:
+    multivalued: true
+    range: string
+    description: Ссылки на IFC/STEP/AAS/ГИС-ресурсы или манифесты
+  identifiers:
+    multivalued: true
+    range: Identifier
+    inlined: true
+  installed_at:
+    description: Место установки (canonical_id/ID ГИС)
+  scheme:
+    required: true
+    description: "Схема идентификатора: IEC81346, IFC_GLOBALID, CADASTRE, AAS, STRICTDOC_UID, SYSML_ID, STEP_UUID, GIT_REF"
+  value:
+    required: true
+    description: Значение идентификатора
+  affected:
+    multivalued: true
+    range: string
+    description: Затронутые сущности (canonical_id)
+
+enums:
+  LifecycleStatus:
+    permissible_values:
+      draft:
+      proposed:
+      approved:
+      baseline:
+      obsolete:
+  ProvenanceStatus:
+    permissible_values:
+      source:
+      standard_ref:
+      catalog_ref:
+      assumption:
+      calculation:
+      simulation:
+      test:
+      estimate_tbd:

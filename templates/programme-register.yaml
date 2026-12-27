@@ -1,0 +1,11 @@
+# Шаблон реестра программ/мегапроектов (L2)
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+programmes:
+  - canonical_id: "demo:programme:example"
+    name: "Пример программы"
+    status: draft
+    owner: "TBD"
+    directions: ["demo:direction:example"]
+    source_ref: "document#section"
+    notes: ""

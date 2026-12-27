@@ -1,0 +1,14 @@
+# Шаблон реестра источников истины по типам фактов
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+entries:
+  - fact_type: "requirements"
+    authoritative_source: "StrictDoc (Git)"
+    owner: "TBD"
+    generated_views: ["PDF", "traceability page"]
+    notes: ""
+  - fact_type: "territory"
+    authoritative_source: "PostGIS/ГИС"
+    owner: "TBD"
+    generated_views: ["web map", "GeoPackage export"]
+    notes: ""

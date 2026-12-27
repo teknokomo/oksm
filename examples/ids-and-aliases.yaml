@@ -1,0 +1,16 @@
+# Пример трёхслойной идентификации (вымышленный объект)
+canonical_id: mp:asset:01JDEMO0000000000000000001
+kind: PumpStation
+name: "Насосная станция DEMO-07"
+identifiers:
+  - scheme: IEC81346
+    value: "=W01.PS07"
+  - scheme: IFC_GLOBALID
+    value: "3DEMO0000000000000000"
+  - scheme: CADASTRE
+    value: "55:00:000000:0000"
+  - scheme: AAS
+    value: "https://example.org/aas/demo-ps07"
+provenance:
+  provenance_status: source
+  provenance_source_ref: "demo-registry:assets/ps07"

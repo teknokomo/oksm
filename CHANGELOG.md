@@ -1,0 +1,25 @@
+# Changelog — OKSM / ОКСМ (Omsk Kiberplan Standard for Metaprojects)
+
+Формат: [Semantic Versioning](https://semver.org/lang/ru/). Разделы — Added / Changed / Deprecated / Removed / Fixed / Security.
+
+## [0.1.0] — 2026-12-27
+
+### Added
+- Выделено универсальное ядро стандарта из первоначального черновика (27.12.2026), созданного по итогам исследований Gemini и ChatGPT (`research/2026-12-27-metropolis-documentation-methodology/`).
+- Нормативные разделы `docs/00-concepts.md` … `docs/09-risks.md`: уровни L0–L6, source of truth, канонические ID и алиасы, комплекс документации, стек/форматы, governance/ИИ, conformance, пилотный план, риски.
+- Профиль `profiles/omsk/` (OMSK-MEA): территория, 20 направлений реновации (ссылка на реализацию), российский нормативный слой, пилотные срезы, Киберплан/Universo Platformo.
+- Машиночитаемая схема `schemas/linkml/oksm_core.yaml`, шаблоны `templates/`, примеры `examples/`, валидатор `validators/validate.py`, тесты `tests/test_standard.py`.
+- ADR-0001 (разделение стандарта/профиля/реализации), ADR-0002 (ID-политика), ADR-0003 (версионирование и conformance), ADR-0004 (имя OKSM / ОКСМ и отдельный репозиторий).
+- Исследования-основание перенесены в `research/2026-12-27-metropolis-documentation-methodology/`.
+- Двуязычный README: `README.md` (English) и `README.ru.md` (русский).
+
+### Fixed
+- QA 27.12.2026: пример provenance в `docs/03-identifiers.md` приведён к слотам LinkML (`provenance_status`/`provenance_source_ref`); убрана привязка к омскому профилю из `docs/00-concepts.md`; актуализированы ссылки в исследованиях, README реализации и корневом README.
+
+### Changed
+- Стандарт получил официальное имя **OKSM / ОКСМ — Omsk Kiberplan Standard for Metaprojects / Омский киберплановый стандарт метапроектов**; историческое имя Metaproject Engineering Standard (MPS) сохранено в истории.
+- Схема переименована: `schemas/linkml/metaproject_core.yaml` → `schemas/linkml/oksm_core.yaml`, id/prefix приведены к `oksm`.
+- Стандарт выделен в отдельный репозиторий [`teknokomo/oksm`](https://github.com/teknokomo/oksm); реализация `omsk-meta-core/` остаётся в репозитории Universe Medio.
+- Валидатор и тесты переведены на автономный репозиторий: `all` проверяет стандарт и профили; проверка реализации — отдельной командой `project <path> --profile profiles/<name>`.
+- Профиль OMSK-MEA ссылается на внешнюю реализацию и исследования в новом расположении.
+- В репозитории Universe Medio оставлен указатель `docs/metaproject-engineering.md` и обновлены ссылки на стандарт.

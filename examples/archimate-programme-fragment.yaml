@@ -1,0 +1,16 @@
+# Обобщённый фрагмент связей ArchiMate-уровня (не является ArchiMate XML)
+goals:
+  - id: demo:goal:example
+    name: "Цель верхнего уровня"
+directions:
+  - id: demo:direction:example
+    name: "Направление программы"
+    realizes: [demo:goal:example]
+programmes:
+  - id: demo:programme:example
+    name: "Пример мегапроекта"
+    realizes: [demo:direction:example]
+    owner: demo:org:example
+organisations:
+  - id: demo:org:example
+    name: "Организация-владелец"

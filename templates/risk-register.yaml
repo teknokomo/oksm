@@ -1,0 +1,14 @@
+# Шаблон реестра рисков/допущений/проблем/зависимостей
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+items:
+  - canonical_id: "demo:risk:example"
+    type: risk   # risk | assumption | issue | dependency
+    title: "Пример риска"
+    description: ""
+    owner: "TBD"
+    probability: null
+    impact: null
+    mitigation: ""
+    status: draft
+    source_ref: ""

@@ -1,0 +1,14 @@
+# Шаблон реестра направлений (L1). Пример структуры.
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+source: "ссылка на исходный документ/раздел"
+directions:
+  - canonical_id: "demo:direction:example"
+    code: "example"
+    name: "Пример направления"
+    presentation_section: null
+    owner: "TBD"
+    status: draft
+    kpi: []
+    source_ref: "document#section"
+    notes: ""

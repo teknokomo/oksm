@@ -1,0 +1,16 @@
+# Пример экземпляра по схеме schemas/linkml/oksm_core.yaml
+canonical_id: mp:programme:01JDEMO0000000000000000002
+kind: Programme
+name: "Пример программы"
+status: draft
+owner: "demo:org:example"
+source_ref: "demo-document#section-1"
+provenance:
+  provenance_status: assumption
+  provenance_source_ref: "demo-workshop-2026-12-27"
+  provenance_note: "Черновой пример для проверки схемы"
+directions:
+  - "demo:direction:example"
+milestones:
+  - "M0"
+budget_ref: "ERP:demo-budget-001"
