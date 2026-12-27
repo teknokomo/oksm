@@ -135,7 +135,7 @@ Risk —affects→ BalanceLine / PlanTarget
 5. **Исполнение и эксплуатация L6** дают факт (план/факт, телеметрия, отчётность); отклонения поднимаются как риски/изменения.
 6. **Платформа оркестрации (цифровой план)** строит сценарии, дашборды, предложения изменений и объяснения (GraphRAG) поверх одобренных снимков графа и моделей; не изменение SoT автономно и не замена выбору людей.
 
-## 8. Что добавляется в OKSM (состав изменений v0.2)
+## 8. Что добавляется в OKSM (состав изменений черновика 0.1.0-draft)
 
 1. Нормативный раздел `docs/12-economic-balances.md` (этот документ) и ссылки из `00`, `01`, `04`, `07`, `08`.
 2. Расширение `schemas/linkml/oksm_core.yaml` классами экономики/балансов (`BalanceSheet`, `BalanceLine`, `ResourceNode`, `NormativeCoeff`, `ScenarioSet`, `BalanceModel`, `PlanTarget`, `ResourceCapacity`, `Constraint`, `PriceIndex`) и перечислениями `BalanceType`, `UnitRegime`, `ResourceNodeKind`; связи с существующими сущностями (`Programme`, `Asset`, `Decision` и др.).

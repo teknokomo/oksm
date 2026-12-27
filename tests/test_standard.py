@@ -1,4 +1,4 @@
-"""Тесты универсального стандарта OKSM / ОКСМ (v0.2.0)."""
+"""Тесты универсального стандарта OKSM / ОКСМ (v0.1.0-draft)."""
 
 from __future__ import annotations
 
@@ -107,14 +107,14 @@ class StandardTests(unittest.TestCase):
         for needle in (
             "Universal Guard", "From one idea", "planetary agglomeration", "Mars base",
             "OKSM-EXEC", "OKSM-BALANCE", "docs/11-portfolio-programme-project-management.md",
-            "docs/12-economic-balances.md", "version-0.2.0",
+            "docs/12-economic-balances.md", "version-0.1.0",
         ):
             self.assertIn(needle, en, needle)
         self.assertNotIn("Vselenskaya Gvardiya", en)
         for needle in (
             "Вселенская Гвардия", "От одной идеи", "планетарную агломерацию", "базу на Марсе",
             "OKSM-EXEC", "OKSM-BALANCE", "docs/11-portfolio-programme-project-management.md",
-            "docs/12-economic-balances.md", "version-0.2.0",
+            "docs/12-economic-balances.md", "version-0.1.0",
         ):
             self.assertIn(needle, ru, needle)
         self.assertNotIn("Важно!", en)
