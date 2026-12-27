@@ -10,15 +10,14 @@
 ## Решение
 1. Официальное название: **ОКСМ — Омский киберплановый стандарт метапроектов** / **OKSM — Omsk Kiberplan Standard for Metaprojects**. Аббревиатуры совпадают по транслитерации: О-К-С-М → O-K-S-M (латинское написание `Kiberplan` с `K` сохраняет соответствие).
 2. Полное описание метода: **федеративная модельно-ориентированная инженерия метапроектов и территорий** / **Federated Model-Based Engineering of Metaprojects and Territories**.
-3. Стандарт размещается в отдельном репозитории [`teknokomo/oksm`](https://github.com/teknokomo/oksm). Универсальное ядро остаётся territory-agnostic; омская специфика вынесена в профиль `profiles/omsk/` (OMSK-MEA). Реализация `omsk-meta-core/` остаётся в репозитории Universe Medio.
+3. Стандарт размещается в отдельном репозитории [`teknokomo/oksm`](https://github.com/teknokomo/oksm). Универсальное ядро остаётся territory-agnostic; омская специфика вынесена в отдельный репозиторий [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk) (см. ADR-0005): профиль `profiles/omsk/` (OMSK-MEA), реализация `omsk-meta-core/` и исследования.
 4. README ведётся на двух языках: английский `README.md` (основной) и русский `README.ru.md`.
 5. Историческое название Metaproject Engineering Standard (MPS) сохраняется только в истории и CHANGELOG; новое каноническое имя — OKSM / ОКСМ.
 
 ## Последствия
 - В нормативных разделах универсального ядра (`docs/*.md`) сохраняется запрет на специфику профиля (названия регионов, национальных нормативов, платформ и т.п.); именование OKSM / ОКСМ не отменяет территориальную нейтральность правил.
 - Валидатор и тесты стандарта находятся в репозитории OKSM; проверка реализации выполняется отдельной командой `project` с явным путём к `omsk-meta-core`.
-- Профиль OMSK-MEA ссылается на реализацию как на внешний репозиторий рабочего пространства Universe Medio.
-- Исследования-основание перенесены в `research/2026-12-27-metropolis-documentation-methodology/`.
+- Профиль OMSK-MEA, реализация `omsk-meta-core/` и исследования-основание находятся в репозитории `oksm-omsk` (ADR-0005).
 
 ## Проверка
 `python3 validators/validate.py all` и `python3 -m unittest discover -s tests -v` в репозитории OKSM; интеграционная проверка реализации — из репозитория Universe Medio командой `python3 ../oksm/validators/validate.py project omsk-meta-core --profile ../oksm/profiles/omsk`.

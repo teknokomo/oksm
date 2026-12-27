@@ -168,8 +168,7 @@ def validate_standard(root: Path = STANDARD_ROOT, errors: list[str] | None = Non
     for required_path in (
         root / "validators" / "validate.py",
         root / "tests" / "test_standard.py",
-        root / "profiles" / "omsk" / "README.md",
-        root / "profiles" / "omsk" / "profile.yaml",
+        root / "profiles" / "README.md",
     ):
         if not required_path.is_file():
             errors.append(f"отсутствует {required_path}")

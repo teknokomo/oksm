@@ -63,14 +63,6 @@ class StandardTests(unittest.TestCase):
             self.assertIn("## Контекст", text)
             self.assertIn("## Решение", text)
 
-    def test_profile_omsk_validates(self):
-        profile_dir = STANDARD_ROOT / "profiles" / "omsk"
-        self.assertEqual(validate.validate_profile(profile_dir, []), [])
-        profile = yaml.safe_load((profile_dir / "profile.yaml").read_text(encoding="utf-8"))
-        self.assertEqual(profile["profile_id"], "omsk-mea")
-        self.assertEqual(profile["expected_directions_count"], 20)
-        self.assertTrue((profile_dir / "compliance-ru.md").is_file())
-
 
     def test_validator_cli_all(self):
         proc = subprocess.run(
@@ -95,7 +87,10 @@ class StandardTests(unittest.TestCase):
         self.assertIn("Омский киберплановый стандарт метапроектов", ru)
         self.assertIn("ОКСМ", ru)
         self.assertTrue((STANDARD_ROOT / "decisions" / "ADR-0004-oksm-name-and-standalone-repo.md").is_file())
-        self.assertTrue((STANDARD_ROOT / "research" / "2026-12-27-metropolis-documentation-methodology" / "synthesis.md").is_file())
+        self.assertTrue((STANDARD_ROOT / "decisions" / "ADR-0005-territory-repositories.md").is_file())
+        self.assertIn("oksm-omsk", en)
+        self.assertIn("oksm-omsk", ru)
+        self.assertTrue((STANDARD_ROOT / "profiles" / "README.md").is_file())
 
 
 if __name__ == "__main__":
