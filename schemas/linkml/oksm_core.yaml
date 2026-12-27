@@ -337,8 +337,10 @@ slots:
     description: Статус жизненного цикла
   lifecycle_status:
     range: LifecycleStatus
+    description: Статус жизненного цикла сущности (алиас/специализация статуса)
   decision_status:
     range: LifecycleStatus
+    description: Статус решения/ADR/change request
   owner:
     description: Владелец (организация/роль/идентификатор)
   source_ref:
@@ -346,9 +348,11 @@ slots:
   provenance:
     range: Provenance
     inlined: true
+    description: Происхождение значения/утверждения (встроенный объект Provenance)
   provenance_status:
     range: ProvenanceStatus
     required: true
+    description: Статус provenance из утверждённого набора
   provenance_source_ref:
     description: Ссылка на артефакт/источник provenance
   provenance_note:
@@ -360,6 +364,7 @@ slots:
   kpi:
     multivalued: true
     range: string
+    description: Список KPI/показателей направления (строки или canonical_id)
   directions:
     multivalued: true
     range: string
@@ -367,6 +372,7 @@ slots:
   milestones:
     multivalued: true
     range: string
+    description: Список вех/контрольных точек (canonical_id или метки)
   budget_ref:
     description: Ссылка на бюджетный контур (ERP/финсистема)
   requirement_uid:
@@ -378,9 +384,11 @@ slots:
   verified_by:
     multivalued: true
     range: string
+    description: Ссылки на свидетельства верификации/приёмки (canonical_id VerificationEvidence)
   interfaces_with:
     multivalued: true
     range: string
+    description: Связанные системы/интерфейсы (canonical_id)
   located_in:
     description: Пространственный объект/участок (canonical_id или ID ГИС)
   represented_by:
@@ -391,6 +399,7 @@ slots:
     multivalued: true
     range: Identifier
     inlined: true
+    description: Нативные алиасы внешних систем (Identifier)
   installed_at:
     description: Место установки (canonical_id/ID ГИС)
   scheme:
