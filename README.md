@@ -6,7 +6,7 @@
 
 Status: **0.1.0 (draft)** — working version of the universal core, extracted on 2026-12-27 and moved into the standalone repository [`teknokomo/oksm`](https://github.com/teknokomo/oksm).
 
-This is the **territory-agnostic core** for describing and designing large metaprojects and territories as a federated System of Systems. Territory-specific profiles and implementations live in separate repositories; the first profile is **OMSK-MEA** in [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk) (`profiles/omsk/`, with the reference implementation `omsk-meta-core/` and the founding research).
+This is the **territory-agnostic core** for describing and designing large metaprojects and territories as a federated System of Systems. Territory-specific profiles and implementations live in separate repositories; the first profile is **OMSK-MEA** in [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk) (`profiles/omsk/`, with the reference implementation `omsk-meta-core/`). Research materials and raw deep-research reports are kept outside the standard repositories (local Universe Medio workspace, `docs/research/`).
 
 > Core finding of the 26–27 December 2026 research: there is no single ready-made methodology for an entire metropolis. The professional approach is a federated composition of open domain standards with a thin semantic core (canonical IDs + LinkML ontology + graph as a read-model + lifecycle processes). OKSM does not replace ISO/GOST/SysML/IFC/ArchiMate; it defines how to apply them consistently.
 
@@ -69,7 +69,7 @@ python3 validators/validate.py project ../oksm-omsk/omsk-meta-core --profile ../
 
 ## Basis
 
-The 26–27 December 2026 deep research (Gemini Deep Research + ChatGPT Deep Research), its comparison and sources are maintained in the Omsk repository: [`oksm-omsk/research/2026-12-27-metropolis-documentation-methodology/`](https://github.com/teknokomo/oksm-omsk/tree/main/research/2026-12-27-metropolis-documentation-methodology) (`gemini-report.md`, `chatgpt-report.md`, `synthesis.md`, `*-sources.json`).
+The 26–27 December 2026 deep research (Gemini Deep Research + ChatGPT Deep Research), its comparison and sources are stored outside the standard repositories, in the local Universe Medio workspace (`docs/research/2026-12-27-metropolis-documentation-methodology/`).
 
 ## Related documents
 
