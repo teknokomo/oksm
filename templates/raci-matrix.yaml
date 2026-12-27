@@ -1,0 +1,17 @@
+# Шаблон матрицы RACI/RAM (OKSM-EXEC). Только роли/организации, без персональных данных.
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+scope_ref: "demo:project:example"
+roles:
+  - "demo:role:portfolio_owner"
+  - "demo:role:sponsor"
+  - "demo:role:project_manager"
+  - "demo:role:work_package_owner"
+assignments:
+  - canonical_id: "demo:role_assignment:example"
+    role_ref: "demo:role:project_manager"
+    assignee_ref: "demo:org:example"
+    scope: "demo:project:example"
+    responsibility: [responsible, accountable]
+    status: draft
+    source_ref: "document#section"

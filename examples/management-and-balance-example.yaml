@@ -1,0 +1,176 @@
+# Пример экземпляров OKSM-EXEC и OKSM-BALANCE по схеме schemas/linkml/oksm_core.yaml
+# Все данные вымышленные/обобщённые (namespace demo).
+portfolio:
+  canonical_id: "demo:portfolio:example"
+  kind: Portfolio
+  name: "Портфель демонстрационной программы"
+  owner: "demo:org:portfolio_office"
+  status: draft
+  programmes: ["demo:programme:example"]
+  budget_ref: "ERP:demo-budget-001"
+  source_ref: "demo-document#portfolio"
+  provenance:
+    provenance_status: source
+    provenance_source_ref: "demo-document#portfolio"
+
+project:
+  canonical_id: "demo:project:example"
+  kind: Project
+  name: "Пилотный проект инженерной инфраструктуры"
+  parent: "demo:programme:example"
+  owner: "demo:role:project_manager"
+  status: proposed
+  scope: "Пилотный вертикальный срез: концепция → пакет работ → результат"
+  deliverables: ["demo:deliverable:example"]
+  wbs_ref: "demo:wbs:example"
+  gates: ["demo:stage_gate:example"]
+  source_ref: "demo-document#project"
+  provenance:
+    provenance_status: assumption
+    provenance_source_ref: "demo-workshop"
+
+work_packages:
+  - canonical_id: "demo:work_package:example"
+    kind: WorkPackage
+    name: "Пакет работ «Предварительное обоснование»"
+    parent: "demo:project:example"
+    owner: "demo:role:work_package_owner"
+    deliverables: ["demo:deliverable:example"]
+    assigned_to: ["demo:role_assignment:example"]
+    budget_ref: "ERP:demo-budget-line-001"
+    acceptance_criteria: ["Документ согласован", "Показатели имеют provenance"]
+    status: draft
+    source_ref: "demo-document#wbs"
+    provenance:
+      provenance_status: assumption
+      provenance_source_ref: "demo-plan"
+
+stage_gate:
+  canonical_id: "demo:stage_gate:example"
+  kind: StageGate
+  name: "Gate 1 — готовность концепции"
+  parent: "demo:project:example"
+  gate_criteria: ["Утверждён устав проекта", "Есть подтверждённые требования"]
+  gate_decision: pending
+  decision_ref: "demo:decision:example"
+  status: proposed
+  source_ref: "demo-document#gate-1"
+  provenance:
+    provenance_status: assumption
+    provenance_source_ref: "demo-plan"
+
+deliverable:
+  canonical_id: "demo:deliverable:example"
+  kind: Deliverable
+  name: "Пакет обоснования концепции"
+  acceptance_criteria: ["Трассировка к целям L0–L1", "Проведена независимая проверка"]
+  linked_to: ["demo:requirement:example"]
+  verified_by: ["demo:verification_evidence:example"]
+  status: draft
+  source_ref: "demo-document#deliverables"
+  provenance:
+    provenance_status: assumption
+    provenance_source_ref: "demo-plan"
+
+role_assignment:
+  canonical_id: "demo:role_assignment:example"
+  kind: RoleAssignment
+  name: "Руководитель пакета работ"
+  role_ref: "demo:role:work_package_owner"
+  assignee_ref: "demo:org:example"
+  scope: "demo:work_package:example"
+  responsibility: [responsible, accountable]
+  status: draft
+  source_ref: "demo-plan#roles"
+  provenance:
+    provenance_status: source
+    provenance_source_ref: "demo-plan#roles"
+
+scenario:
+  canonical_id: "demo:scenario_set:baseline"
+  kind: ScenarioSet
+  name: "Базовый сценарий"
+  baseline_flag: true
+  assumptions: ["Удельный расход — по нормативу demo:normative_coeff:example", "Цены — базовый период"]
+  price_tariff_ref: "demo:price_index:example"
+  macro_model_ref: "demo:balance_model:example"
+  status: draft
+  source_ref: "demo-balance#scenario"
+  provenance:
+    provenance_status: assumption
+    provenance_source_ref: "demo-balance#assumptions"
+
+balance_sheet:
+  canonical_id: "demo:balance_sheet:example"
+  kind: BalanceSheet
+  name: "Материальный баланс демонстрационного ресурса"
+  balance_type: material
+  unit_regime: physical
+  period: "2027"
+  territory_ref: "demo:system:territory"
+  scenario_ref: "demo:scenario_set:baseline"
+  model_ref: "demo:balance_model:example"
+  sot_ref: "demo-registry:norms"
+  lines: ["demo:balance_line:example"]
+  status: draft
+  source_ref: "demo-balance#sheet"
+  provenance:
+    provenance_status: calculation
+    provenance_source_ref: "demo-balance#run-1"
+    provenance_note: "Демонстрационный расчёт; значения условные"
+
+balance_line:
+  canonical_id: "demo:balance_line:example"
+  kind: BalanceLine
+  name: "Строка баланса по демонстрационному ресурсу"
+  resource_ref: "demo:resource_node:example"
+  supply_total: 100.0
+  demand_total: 112.0
+  import_in: 12.0
+  export_out: 0.0
+  loss: 0.0
+  deficit_surplus: 0.0
+  confidence_low: 95.0
+  confidence_high: 118.0
+  unit: "demo-unit"
+  scenario_ref: "demo:scenario_set:baseline"
+  status: draft
+  source_ref: "demo-balance#line"
+  provenance:
+    provenance_status: calculation
+    provenance_source_ref: "demo-balance#run-1"
+
+normative_coeff:
+  canonical_id: "demo:normative_coeff:example"
+  kind: NormativeCoeff
+  name: "Удельный расход демонстрационного ресурса"
+  input_resource: "demo:resource_node:example"
+  output_element: "demo:resource_node:output_example"
+  coefficient_value: 0.42
+  unit_ratio: "demo-unit/output-unit"
+  valid_from: "2026-01-01"
+  valid_to: "2030-12-31"
+  source_standard: "demo-standard#norm-1"
+  status: draft
+  owner: "demo:org:norm_owner"
+  source_ref: "demo-registry:norms#1"
+  provenance:
+    provenance_status: standard_ref
+    provenance_source_ref: "demo-standard#norm-1"
+
+plan_target:
+  canonical_id: "demo:plan_target:example"
+  kind: PlanTarget
+  name: "Плановое задание по снижению дефицита"
+  measure: "дефицит демонстрационного ресурса"
+  target_value: 0.0
+  unit: "demo-unit"
+  period: "2027"
+  scenario_ref: "demo:scenario_set:baseline"
+  linked_to: ["demo:goal:example"]
+  status: draft
+  owner: "demo:role:portfolio_owner"
+  source_ref: "demo-balance#target"
+  provenance:
+    provenance_status: assumption
+    provenance_source_ref: "demo-balance#plan"

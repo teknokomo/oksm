@@ -36,7 +36,23 @@ Programme —consumes→ BudgetEnvelope —scheduledBy→ Milestone —governedB
 System —satisfies→ Requirement —comprises→ Asset —interfacesWith→ System —occupies→ SpatialObject
 Asset —representedBy→ IFC / STEP / AAS / GIS resource —classifiedAs→ ClassificationCode —maintainedBy→ Organisation
 Requirement —verifiedBy→ VerificationEvidence —locatedIn→ SpatialObject / LandParcel
+
+# OKSM-EXEC: иерархия работ и управление исполнением
+Portfolio —contains→ Programme —comprises→ Project —decomposesTo→ WorkPackage —decomposesTo→ Task
+WorkPackage —delivers→ Deliverable —satisfies→ Requirement —verifiedBy→ VerificationEvidence
+Project —affects→ System / Asset —fundedBy→ BudgetLine —governedBy→ StageGate
+Task / Milestone —dependsOn→ Task / Milestone  [тип FS/SS/FF/SF + лаг]
+RoleAssignment —assignedTo→ WorkPackage / Task / StageGate  [R/A/C/I, без ПДн]
+
+# OKSM-BALANCE: экономика, ресурсы и плановые балансы
+Programme / Project —consumes→ ResourceNode —constrainedBy→ BalanceSheet / Constraint
+BalanceSheet —uses→ BalanceModel / NormativeCoeff / ScenarioSet —produces→ BalanceLine
+ScenarioSet —parameterizes→ BalanceModel —feeds→ PlanTarget
+BalanceLine —constrains→ Programme / Project / Asset —affects→ Decision
+ResourceNode —classifiedBy→ ClassificationCode (ОКВЭД/ОКПД2/SKOS) —measuredIn→ Unit (QUDT/UCUM)
 ```
+
+Для зависимостей работ (`dependsOn`) дополнительно фиксируются `dependency_type` (FS/SS/FF/SF) и `lag`. Связи «работа → результат → требование → приёмка» обязательны для approved-элементов WBS. В названиях `kind` для управленческого контура рекомендуется использовать `portfolio`, `project`, `subproject`, `work_package`, `task`, `milestone`, `stage_gate`, `deliverable`, `risk`, `change_request`, `role_assignment`, `kpi`, `budget_line`, `verification_evidence`; для балансового — `balance_sheet`, `balance_line`, `resource_node`, `normative_coeff`, `scenario_set`, `plan_target`, `balance_model`, `constraint`, `price_index`, `resource_capacity`.
 
 ## Provenance
 

@@ -6,4 +6,5 @@
 - `sysml-v2-sos-fragment.sysml` — фрагмент SysML v2 для верхнего уровня SoS.
 - `archimate-programme-fragment.yaml` — фрагмент связей ArchiMate-уровня (цели/направления/программы/организации).
 - `linkml-instance-example.yaml` — пример экземпляра по схеме `schemas/linkml/oksm_core.yaml`.
-- `relations-and-traceability.md` — словарь отношений и пример сквозной трассируемости.
+- `management-and-balance-example.yaml` — примеры экземпляров контуров OKSM-EXEC и OKSM-BALANCE (портфель, проект, WBS, Stage Gate, RACI, балансовый лист, сценарий, норматив, плановое задание).
+- `relations-and-traceability.md` — словарь отношений и пример сквозной трассируемости объектов, работ и балансов.

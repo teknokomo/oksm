@@ -1,0 +1,51 @@
+# Шаблон WBS-реестра (OKSM-EXEC): пакеты работ, задачи, вехи, Stage Gates и зависимости
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+project_ref: "demo:project:example"
+work_packages:
+  - canonical_id: "demo:work_package:example"
+    parent: "demo:project:example"
+    name: "Пример пакета работ"
+    owner: "TBD"
+    deliverables: ["demo:deliverable:example"]
+    depends_on: []
+    assigned_to: ["demo:role_assignment:example"]
+    budget_ref: "ERP:budget-line-001"
+    acceptance_criteria: ["Критерий приёмки"]
+    status: draft
+    source_ref: "document#section"
+tasks:
+  - canonical_id: "demo:task:example"
+    parent: "demo:work_package:example"
+    name: "Пример задачи"
+    assigned_to: ["demo:role_assignment:example"]
+    planned_start: "YYYY-MM-DD"
+    planned_finish: "YYYY-MM-DD"
+    depends_on: []
+    status: draft
+    source_ref: "document#section"
+milestones:
+  - canonical_id: "demo:milestone:example"
+    parent: "demo:project:example"
+    name: "Пример вехи"
+    due_date: "YYYY-MM-DD"
+    acceptance_criteria: []
+    status: draft
+    source_ref: "document#section"
+stage_gates:
+  - canonical_id: "demo:stage_gate:example"
+    parent: "demo:project:example"
+    name: "Gate 1"
+    gate_criteria: ["Критерий входа/выхода"]
+    gate_decision: pending
+    decision_ref: null
+    status: draft
+    source_ref: "document#section"
+dependencies:
+  - canonical_id: "demo:dependency:example"
+    predecessor: "demo:task:example"
+    successor: "demo:task:next"
+    dependency_type: FS
+    lag: "0d"
+    status: draft
+    source_ref: "document#section"

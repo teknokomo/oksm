@@ -3,8 +3,9 @@ name: oksm_core
 title: OKSM Core Schema (Omsk Kiberplan Standard for Metaprojects)
 description: >-
   Универсальное машиночитаемое ядро стандарта OKSM (ОКСМ; ранее Metaproject Engineering, MPS):
-  базовые типы сущностей, идентификаторы, статусы жизненного цикла, provenance
-  и контролируемые связи. Профили расширяют схему, не меняя смысл базовых классов.
+  базовые типы сущностей, идентификаторы, статусы жизненного цикла, provenance,
+  контролируемые связи, контур управления исполнением (OKSM-EXEC) и контур
+  экономики/балансов (OKSM-BALANCE). Профили расширяют схему, не меняя смысл базовых классов.
 license: CC-BY-4.0
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -78,6 +79,9 @@ classes:
     slots:
       - decision_status
       - affected
+  ChangeRequest:
+    is_a: Decision
+    description: Запрос на изменение утверждённого элемента, требований, объёма или baseline.
   Provenance:
     description: Происхождение значения/утверждения.
     slots:
@@ -89,6 +93,230 @@ classes:
     slots:
       - scheme
       - value
+
+  # OKSM-EXEC: управление портфелем, программами, проектами, WBS и задачами
+  Portfolio:
+    is_a: Entity
+    description: Совокупность программ/проектов, отобранных для достижения стратегических целей.
+    slots:
+      - programmes
+      - budget_ref
+      - constraints
+  Project:
+    is_a: Entity
+    description: Временное предприятие с целью, объёмом работ, сроками, бюджетом и рисками.
+    slots:
+      - parent
+      - scope
+      - deliverables
+      - wbs_ref
+      - budget_ref
+      - gates
+      - risks
+  WorkPackage:
+    is_a: Entity
+    description: Пакет работ с результатом, ответственным, сроками, стоимостью и критериями приёмки.
+    slots:
+      - parent
+      - deliverables
+      - depends_on
+      - assigned_to
+      - budget_ref
+      - acceptance_criteria
+  Task:
+    is_a: Entity
+    description: Конкретная задача/операция в пакете работ.
+    slots:
+      - parent
+      - depends_on
+      - assigned_to
+      - planned_start
+      - planned_finish
+      - deliverables
+  Milestone:
+    is_a: Entity
+    description: Веха/контрольная точка с датой и критериями завершения.
+    slots:
+      - parent
+      - due_date
+      - acceptance_criteria
+  StageGate:
+    is_a: Entity
+    description: Этапный шлюз с критериями входа/выхода и решением о продолжении/остановке.
+    slots:
+      - parent
+      - gate_criteria
+      - gate_decision
+      - decision_ref
+  Dependency:
+    is_a: Entity
+    description: Типизированная зависимость между работами/вехами (FS/SS/FF/SF и лаг).
+    slots:
+      - predecessor
+      - successor
+      - dependency_type
+      - lag
+  Deliverable:
+    is_a: Entity
+    description: Материальный или информационный результат работы/проекта.
+    slots:
+      - acceptance_criteria
+      - linked_to
+      - verified_by
+  Risk:
+    is_a: Entity
+    description: Риск, допущение, проблема или зависимость с владельцем и планом реагирования.
+    slots:
+      - probability
+      - impact
+      - mitigation
+      - affected
+  RoleAssignment:
+    is_a: Entity
+    description: Назначение роли/организации на объект управления (без персональных данных в открытом графе).
+    slots:
+      - role_ref
+      - assignee_ref
+      - responsibility
+      - scope
+  Kpi:
+    is_a: Entity
+    description: Измеримый показатель/выгода, связанный с целями и результатами.
+    slots:
+      - measure
+      - target_value
+      - unit
+      - period
+      - value_kind
+      - linked_to
+  Observation:
+    is_a: Entity
+    description: Наблюдаемое фактическое/прогнозное измерение (факт, телеметрия, отчётность, расчёт).
+    slots:
+      - measure
+      - subject_ref
+      - observed_value
+      - unit
+      - observed_at
+      - value_kind
+      - period
+  BudgetLine:
+    is_a: Entity
+    description: Статья бюджета/финансирования с суммой, валютой и периодом.
+    slots:
+      - parent
+      - amount
+      - currency
+      - period
+  VerificationEvidence:
+    is_a: Entity
+    description: Доказательство верификации/приёмки (испытание, экспертиза, проверка, осмотр).
+    slots:
+      - evidence_type
+      - result
+      - artifact_ref
+      - linked_to
+
+  # OKSM-BALANCE: экономика, ресурсы и плановые балансы (сквозной контур)
+  BalanceModel:
+    is_a: Entity
+    description: Версионируемая модель баланса (input-output, SUT/SAM, CGE, системная динамика, оптимизация).
+    slots:
+      - method
+      - model_version
+      - inputs
+      - outputs
+      - assumptions
+      - source_standard
+  ScenarioSet:
+    is_a: Entity
+    description: Набор сценариев с допущениями, ценами/тарифами и ссылкой на макромодель.
+    slots:
+      - baseline_flag
+      - assumptions
+      - price_tariff_ref
+      - macro_model_ref
+  BalanceSheet:
+    is_a: Entity
+    description: Балансовая таблица/модельный срез (межотраслевой, материальный, энергетический, трудовой и др.).
+    slots:
+      - balance_type
+      - unit_regime
+      - period
+      - territory_ref
+      - scenario_ref
+      - sot_ref
+      - model_ref
+      - lines
+  BalanceLine:
+    is_a: Entity
+    description: Строка баланса по ресурсу/отрасли с поступлением, потреблением, потерями и дефицитом/профицитом.
+    slots:
+      - resource_ref
+      - supply_total
+      - demand_total
+      - stock_delta
+      - import_in
+      - export_out
+      - loss
+      - deficit_surplus
+      - confidence_low
+      - confidence_high
+      - unit
+      - scenario_ref
+      - value_kind
+  ResourceNode:
+    is_a: Entity
+    description: Узел ресурса/отрасли/навыка/земли/валюты в балансовой модели (SKOS-код + единица).
+    slots:
+      - skos_code
+      - unit
+      - node_kind
+  NormativeCoeff:
+    is_a: Entity
+    description: Норматив/коэффициент (удельный расход, технологический коэффициент) с периодом действия и источником.
+    slots:
+      - input_resource
+      - output_element
+      - coefficient_value
+      - unit_ratio
+      - valid_from
+      - valid_to
+      - source_standard
+  PlanTarget:
+    is_a: Entity
+    description: Плановое задание/показатель с целевым значением, единицей, периодом и сценарием.
+    slots:
+      - measure
+      - target_value
+      - unit
+      - period
+      - scenario_ref
+      - value_kind
+      - linked_to
+  ResourceCapacity:
+    is_a: Entity
+    description: Доступная мощность/ресурс (труд, энергия, вода, земля, транспорт, производство).
+    slots:
+      - resource_ref
+      - capacity_value
+      - unit
+      - period
+  Constraint:
+    is_a: Entity
+    description: Ограничение балансовой/плановой модели (бюджетное, ресурсное, экологическое, нормативное).
+    slots:
+      - constraint_type
+      - expression
+      - affected
+  PriceIndex:
+    is_a: Entity
+    description: Цена, тариф, дефлятор или индекс с базовым периодом и валютой.
+    slots:
+      - index_value
+      - base_period
+      - currency
+      - period
 
 slots:
   canonical_id:
@@ -176,6 +404,222 @@ slots:
     range: string
     description: Затронутые сущности (canonical_id)
 
+  # OKSM-EXEC slots
+  parent:
+    description: Родительская сущность в иерархии работ (canonical_id)
+  programmes:
+    multivalued: true
+    range: string
+    description: Список canonical_id программ/проектов портфеля
+  constraints:
+    multivalued: true
+    range: string
+    description: Ограничения/условия портфеля (canonical_id или текст ограничения)
+  scope:
+    description: Объём работ/границы проекта или пакета работ
+  deliverables:
+    multivalued: true
+    range: string
+    description: Результаты/поставки (canonical_id Deliverable)
+  wbs_ref:
+    description: Ссылка на реестр WBS/структуры декомпозиции работ
+  risks:
+    multivalued: true
+    range: string
+    description: Связанные риски/проблемы (canonical_id Risk)
+  gates:
+    multivalued: true
+    range: string
+    description: Связанные StageGate/вехи (canonical_id)
+  depends_on:
+    multivalued: true
+    range: string
+    description: Зависимости от других работ/вех (canonical_id)
+  assigned_to:
+    multivalued: true
+    range: string
+    description: Назначенные роли/организации (canonical_id, без ПДн)
+  acceptance_criteria:
+    multivalued: true
+    range: string
+    description: Критерии приёмки результата
+  planned_start:
+    description: Плановая дата начала (ISO 8601)
+  planned_finish:
+    description: Плановая дата завершения (ISO 8601)
+  due_date:
+    description: Дата вехи/срока (ISO 8601)
+  gate_criteria:
+    multivalued: true
+    range: string
+    description: Критерии входа/выхода Stage Gate
+  gate_decision:
+    range: GateDecision
+    description: Решение по Stage Gate
+  decision_ref:
+    description: Ссылка на Decision/ADR по итогам Gate (canonical_id)
+  predecessor:
+    description: Предшественник зависимости (canonical_id)
+  successor:
+    description: Последователь зависимости (canonical_id)
+  dependency_type:
+    range: DependencyType
+    description: Тип зависимости
+  lag:
+    description: Лаг/задержка зависимости (например, 0d или P2D)
+  role_ref:
+    description: Ссылка на Role (canonical_id)
+  assignee_ref:
+    description: Ссылка на организацию/роль-исполнителя (canonical_id, без ПДн)
+  responsibility:
+    multivalued: true
+    range: RaciRole
+    description: Тип ответственности по RACI/RAM
+  probability:
+    description: Вероятность риска (шкала/диапазон/значение с provenance)
+  impact:
+    description: Влияние риска (шкала/диапазон/значение с provenance)
+  mitigation:
+    description: План реагирования/снижения риска
+  measure:
+    description: Измеряемая величина/показатель
+  target_value:
+    range: float
+    description: Целевое/плановое значение
+  unit:
+    description: Единица измерения (QUDT/UCUM или единица профиля)
+  period:
+    description: Период/горизонт планирования (ISO 8601 или обозначение профиля)
+  linked_to:
+    multivalued: true
+    range: string
+    description: Связанные сущности (canonical_id)
+  value_kind:
+    range: ValueKind
+    description: Семантика значения (planned, forecast, actual, scenario, proposal, baseline)
+  subject_ref:
+    description: Объект наблюдения/измерения (canonical_id)
+  observed_value:
+    range: float
+    description: Наблюдаемое/измеренное значение
+  observed_at:
+    description: Время наблюдения/измерения (ISO 8601)
+  amount:
+    range: float
+    description: Сумма бюджета/статьи
+  currency:
+    description: Валюта (ISO 4217)
+  evidence_type:
+    description: Тип доказательства (test, inspection, expert_review, calculation, simulation, ...)
+  result:
+    description: Результат проверки/верификации
+  artifact_ref:
+    description: Ссылка на артефакт-доказательство (файл/URL/реестр)
+
+  # OKSM-BALANCE slots
+  method:
+    description: Метод модели (input-output, SUT/SAM, CGE, system_dynamics, optimization, material_balance)
+  model_version:
+    description: Версия модели/расчёта
+  inputs:
+    multivalued: true
+    range: string
+    description: Входы модели (источники/артефакты)
+  outputs:
+    multivalued: true
+    range: string
+    description: Выходы/результаты модели
+  assumptions:
+    multivalued: true
+    range: string
+    description: Явные допущения модели/сценария
+  baseline_flag:
+    range: boolean
+    description: Признак базового сценария
+  price_tariff_ref:
+    description: Ссылка на набор цен/тарифов (canonical_id PriceIndex/ScenarioSet)
+  macro_model_ref:
+    description: Ссылка на макромодель/CGE/IO-модель (canonical_id BalanceModel)
+  scenario_ref:
+    description: Ссылка на сценарий/набор сценариев (canonical_id ScenarioSet)
+  sot_ref:
+    description: Ссылка на авторитетный источник данных баланса
+  territory_ref:
+    description: Территория/регион баланса (canonical_id System/SpatialObject/профиля)
+  balance_type:
+    range: BalanceType
+    description: Вид баланса
+  unit_regime:
+    range: UnitRegime
+    description: Режим единиц (натуральный, стоимостный, гибридный)
+  lines:
+    multivalued: true
+    range: string
+    description: Строки баланса (canonical_id BalanceLine)
+  model_ref:
+    description: Ссылка на BalanceModel (canonical_id)
+  resource_ref:
+    description: Ссылка на ресурс/узел (canonical_id ResourceNode)
+  supply_total:
+    range: float
+    description: Итого поступление/предложение
+  demand_total:
+    range: float
+    description: Итого потребление/спрос
+  stock_delta:
+    range: float
+    description: Изменение запасов
+  import_in:
+    range: float
+    description: Ввоз/импорт
+  export_out:
+    range: float
+    description: Вывоз/экспорт
+  loss:
+    range: float
+    description: Потери
+  deficit_surplus:
+    range: float
+    description: Дефицит (-) / профицит (+)
+  confidence_low:
+    range: float
+    description: Нижняя граница диапазона неопределённости
+  confidence_high:
+    range: float
+    description: Верхняя граница диапазона неопределённости
+  skos_code:
+    description: Код классификатора (SKOS/ОКВЭД/ОКПД2 и т.п.)
+  node_kind:
+    range: ResourceNodeKind
+    description: Тип узла ресурса/баланса
+  coefficient_value:
+    range: float
+    description: Значение норматива/коэффициента
+  input_resource:
+    description: Входной ресурс/затрата (canonical_id ResourceNode)
+  output_element:
+    description: Выходной элемент/продукт (canonical_id ResourceNode)
+  unit_ratio:
+    description: Единица отношения (например, т/МВт·ч)
+  valid_from:
+    description: Начало срока действия норматива (ISO 8601)
+  valid_to:
+    description: Окончание срока действия норматива (ISO 8601)
+  source_standard:
+    description: Ссылка на стандарт/нормативный документ-источник
+  capacity_value:
+    range: float
+    description: Значение мощности/ресурса
+  constraint_type:
+    description: Тип ограничения (budget, resource, environmental, regulatory, technological)
+  expression:
+    description: Формальное/текстовое выражение ограничения
+  index_value:
+    range: float
+    description: Значение индекса/цены/тарифа
+  base_period:
+    description: Базовый период индекса
+
 enums:
   LifecycleStatus:
     permissible_values:
@@ -194,3 +638,52 @@ enums:
       simulation:
       test:
       estimate_tbd:
+  DependencyType:
+    permissible_values:
+      FS:
+      SS:
+      FF:
+      SF:
+  GateDecision:
+    permissible_values:
+      pending:
+      approved:
+      rejected:
+      conditional:
+  RaciRole:
+    permissible_values:
+      responsible:
+      accountable:
+      consulted:
+      informed:
+  BalanceType:
+    permissible_values:
+      interindustry:
+      material:
+      energy:
+      labor:
+      financial:
+      territorial:
+      transport:
+      natural_resource:
+  UnitRegime:
+    permissible_values:
+      physical:
+      monetary:
+      hybrid:
+  ResourceNodeKind:
+    permissible_values:
+      commodity:
+      sector:
+      energy_carrier:
+      labor_skill:
+      land_type:
+      currency:
+  ValueKind:
+    permissible_values:
+      planned:
+      forecast:
+      actual:
+      scenario:
+      proposal:
+      baseline:

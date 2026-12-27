@@ -1,0 +1,18 @@
+# Шаблон реестра плановых заданий/показателей (OKSM-BALANCE)
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+targets:
+  - canonical_id: "demo:plan_target:example"
+    name: "Пример планового показателя"
+    measure: "TBD"
+    target_value: null
+    unit: "TBD"
+    period: "YYYY"
+    scenario_ref: "demo:scenario_set:baseline"
+    linked_to: ["demo:goal:example"]
+    status: draft
+    owner: "TBD"
+    source_ref: "TBD"
+    provenance:
+      provenance_status: estimate_tbd
+      provenance_source_ref: "TBD"

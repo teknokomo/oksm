@@ -1,0 +1,29 @@
+# Шаблон портфельного реестра (OKSM-EXEC): портфель → программы → проекты
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+portfolio:
+  canonical_id: "demo:portfolio:example"
+  name: "Пример портфеля"
+  owner: "TBD"
+  budget_ref: "ERP:budget-001"
+  constraints: []
+  status: draft
+  source_ref: "document#section"
+programmes:
+  - canonical_id: "demo:programme:example"
+    name: "Пример программы"
+    owner: "TBD"
+    directions: ["demo:direction:example"]
+    budget_ref: "ERP:budget-002"
+    status: draft
+    source_ref: "document#section"
+projects:
+  - canonical_id: "demo:project:example"
+    name: "Пример проекта"
+    parent: "demo:programme:example"
+    owner: "TBD"
+    scope: ""
+    deliverables: []
+    budget_ref: "ERP:budget-003"
+    status: draft
+    source_ref: "document#section"

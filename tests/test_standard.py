@@ -1,4 +1,4 @@
-"""Тесты универсального стандарта OKSM / ОКСМ (v0.1.0)."""
+"""Тесты универсального стандарта OKSM / ОКСМ (v0.2.0)."""
 
 from __future__ import annotations
 
@@ -29,9 +29,12 @@ class StandardTests(unittest.TestCase):
 
     def test_docs_present_and_generic(self):
         docs = sorted((STANDARD_ROOT / "docs").glob("*.md"))
-        self.assertGreaterEqual(len(docs), 10)
+        self.assertGreaterEqual(len(docs), 13)
         joined = "\n".join(p.read_text(encoding="utf-8") for p in docs)
-        for needle in ("L0", "L6", "Source of truth", "canonical_id", "ISO/IEC 81346", "Conformance", "provenance"):
+        for needle in (
+            "L0", "L6", "Source of truth", "canonical_id", "ISO/IEC 81346", "Conformance",
+            "provenance", "WBS", "Stage Gate", "BalanceSheet", "затраты–выпуск", "planned",
+        ):
             self.assertIn(needle, joined, needle)
         for forbidden in validate.CORE_FORBIDDEN_TOKENS:
             self.assertNotIn(forbidden, joined)
@@ -43,8 +46,18 @@ class StandardTests(unittest.TestCase):
         self.assertIn("OKSM", schema.get("title", ""))
         self.assertIn("classes", schema)
         self.assertIn("Entity", schema["classes"])
-        self.assertIn("canonical_id", schema["slots"])
+        for cls in (
+            "Portfolio", "Project", "WorkPackage", "Task", "StageGate", "Dependency",
+            "Deliverable", "Risk", "RoleAssignment", "Kpi", "Observation", "BudgetLine",
+            "VerificationEvidence", "BalanceSheet", "BalanceLine", "ResourceNode",
+            "NormativeCoeff", "ScenarioSet", "BalanceModel", "PlanTarget",
+        ):
+            self.assertIn(cls, schema["classes"], cls)
+        for slot in ("canonical_id", "parent", "depends_on", "responsibility", "balance_type", "value_kind", "unit"):
+            self.assertIn(slot, schema["slots"], slot)
         self.assertIn("ProvenanceStatus", schema["enums"])
+        for enum_name in ("DependencyType", "GateDecision", "RaciRole", "BalanceType", "UnitRegime", "ValueKind"):
+            self.assertIn(enum_name, schema["enums"], enum_name)
         self.assertEqual(
             set(schema["enums"]["ProvenanceStatus"]["permissible_values"]),
             {"source", "standard_ref", "catalog_ref", "assumption", "calculation", "simulation", "test", "estimate_tbd"},
@@ -91,6 +104,21 @@ class StandardTests(unittest.TestCase):
         self.assertIn("oksm-omsk", en)
         self.assertIn("oksm-omsk", ru)
         self.assertTrue((STANDARD_ROOT / "profiles" / "README.md").is_file())
+        for needle in (
+            "Universal Guard", "From one idea", "planetary agglomeration", "Mars base",
+            "OKSM-EXEC", "OKSM-BALANCE", "docs/11-portfolio-programme-project-management.md",
+            "docs/12-economic-balances.md", "version-0.2.0",
+        ):
+            self.assertIn(needle, en, needle)
+        self.assertNotIn("Vselenskaya Gvardiya", en)
+        for needle in (
+            "Вселенская Гвардия", "От одной идеи", "планетарную агломерацию", "базу на Марсе",
+            "OKSM-EXEC", "OKSM-BALANCE", "docs/11-portfolio-programme-project-management.md",
+            "docs/12-economic-balances.md", "version-0.2.0",
+        ):
+            self.assertIn(needle, ru, needle)
+        self.assertNotIn("Важно!", en)
+        self.assertNotIn("Важно!", ru)
 
 
 if __name__ == "__main__":

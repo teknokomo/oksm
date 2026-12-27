@@ -1,0 +1,13 @@
+# Шаблон реестра сценариев и допущений (OKSM-BALANCE)
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+scenarios:
+  - canonical_id: "demo:scenario_set:baseline"
+    name: "Базовый сценарий"
+    baseline_flag: true
+    assumptions: ["Допущение 1"]
+    price_tariff_ref: "demo:price_index:example"
+    macro_model_ref: "demo:balance_model:example"
+    status: draft
+    owner: "TBD"
+    source_ref: "TBD"

@@ -6,7 +6,7 @@
 
 - Прочитать `README.md`, этот файл и профильные документы в `docs/`; проверить `git status` и `git diff`, сохранить посторонние изменения пользователя.
 - Не менять нормативные требования, схемы и шаблоны без ADR, `CHANGELOG.md` и оценки совместимости (SemVer).
-- Для документации и README следовать общему стандарту оформления репозиториев (skill `repository-standards`): переключатель языков, бейджи версии и лицензии, баннеры `docs/assets/teknokomo-om73-en.jpg` / `-ru.jpg`, раздел Developers/Разработчики с формулировкой «Developed by Vselenskaya Gvardiya (Teknokomo). Author: Vladimir Levadny.» / «Разработано Вселенская Гвардия (Текнокомо). Автор Владимир Левадный.». Блок «Important! Grave! Важно!» пока не добавлять.
+- Для документации и README следовать общему стандарту оформления репозиториев (skill `repository-standards`): переключатель языков, бейджи версии и лицензии, баннеры `docs/assets/teknokomo-om73-en.jpg` / `-ru.jpg`, раздел Developers/Разработчики с формулировкой «Developed by Universal Guard (Teknokomo). Author: Vladimir Levadny.» / «Разработано Вселенская Гвардия (Текнокомо). Автор Владимир Левадный.». Блок «Important! Grave! Важно!» пока не добавлять.
 
 ## Правила
 

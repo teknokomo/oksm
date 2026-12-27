@@ -2,12 +2,28 @@
 
 Формат: [Semantic Versioning](https://semver.org/lang/ru/). Разделы — Added / Changed / Deprecated / Removed / Fixed / Security.
 
-## [Unreleased]
+## [0.2.0] — 2026-12-27
 
 ### Added
+- Нормативный раздел `docs/10-megaprojects-from-idea-to-parts.md`: лестница «от идеи к мельчайшим частям» (включая глобальные метапроекты и базу на Марсе), место мастер-планов/генпланов/ТЭО/BIM/ГИС в OKSM, сравнение с традиционным мастер-планом и ограничения подхода.
+- Контур **OKSM-EXEC** — `docs/11-portfolio-programme-project-management.md`: портфель → программа → проект → подпроект → пакет работ → задача/операция, WBS ≠ PBS, типизированные зависимости, вехи/Stage Gates, RACI/RAM, RAID, бюджетные линии, результаты и свидетельства приёмки, семантика `planned`/`baseline`/`forecast`/`actual`/`scenario`/`proposal`, цикл Plan → … → Rebaseline.
+- Контур **OKSM-BALANCE** — `docs/12-economic-balances.md`: сквозной контур экономики/ресурсов/балансов без введения уровня L1.5; межотраслевой баланс (затраты–выпуск/SUT/SAM), материальные, энергетические, трудовые, инвестиционные, финансовые, территориальные, транспортные, природно-ресурсные и ценовые балансы; нормативы, сценарии, плановые задания, residual и guardrails.
+- ADR-0007 «Контуры управления исполнением (OKSM-EXEC) и балансов (OKSM-BALANCE) в OKSM v0.2».
+- Расширение `schemas/linkml/oksm_core.yaml`: классы OKSM-EXEC и OKSM-BALANCE (`Portfolio`, `Project`, `WorkPackage`, `Task`, `StageGate`, `Dependency`, `Deliverable`, `Risk`, `RoleAssignment`, `Kpi`, `Observation`, `BudgetLine`, `VerificationEvidence`, `BalanceSheet`, `BalanceLine`, `ResourceNode`, `NormativeCoeff`, `ScenarioSet`, `BalanceModel`, `PlanTarget`, `ResourceCapacity`, `Constraint`, `PriceIndex`), слоты и перечисления `DependencyType`, `GateDecision`, `RaciRole`, `BalanceType`, `UnitRegime`, `ResourceNodeKind`, `ValueKind`.
+- Новые шаблоны: `portfolio-register.yaml`, `wbs-register.yaml`, `stage-gate-checklist.md`, `raci-matrix.yaml`, `balance-sheet.yaml`, `scenario-register.yaml`, `norms-register.yaml`, `plan-targets.yaml`; пример `examples/management-and-balance-example.yaml`.
+- Conformance-требования `C-13…C-24` (управление исполнением, семантика значений, воспроизводимость балансов, разделение model/decision, запрет юридической подмены, единицы/классификаторы, ПДн).
+- Обновлённые README (EN/RU): презентация OKSM для глобальных метапроектов, таблица соответствия привычных документов, преимущества перед мастер-планом, описание OKSM-EXEC и OKSM-BALANCE.
 - Раздел `experimental/` — информационные экспериментальные паттерны расширения (EEP), не входящие в conformance; первый паттерн — `EEP-001 Interpretation and Evidence Overlay (IEO) / Слой трактовок и доказательств`.
 - ADR-0006 «Экспериментальные паттерны расширения»: правила регистрации, статусы и порядок вынесения паттернов из experimental.
 - Шаблон оформления README (переключатель языков, баннеры, бейджи, раздел разработчиков) и агентские файлы `AGENTS.md` / `CLAUDE.md`.
+
+### Changed
+- `docs/00-concepts.md`, `docs/01-levels.md` (оси L/W/T/E и три сквозных контура), `docs/02-source-of-truth.md` (разделение объектной/управленческой/экономической истины, LegalArtifact), `docs/03-identifiers.md` (словарь отношений работ и балансов), `docs/04`, `docs/05`, `docs/06`, `docs/07`, `docs/08`, `docs/09` согласованы с OKSM v0.2.
+- Валидатор и тесты проверяют новые документы, классы/перечисления схемы, шаблоны и примеры.
+- Формулировка разработчиков в README: `Universal Guard (Teknokomo)` (вместо транслитерации).
+
+## [Unreleased]
+
 
 ## [0.1.0] — 2026-12-27
 

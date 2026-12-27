@@ -38,6 +38,9 @@ REQUIRED_DOCS = [
     "07-conformance.md",
     "08-roadmap-and-pilots.md",
     "09-risks.md",
+    "10-megaprojects-from-idea-to-parts.md",
+    "11-portfolio-programme-project-management.md",
+    "12-economic-balances.md",
 ]
 REQUIRED_TEMPLATES = [
     "README.md",
@@ -52,6 +55,14 @@ REQUIRED_TEMPLATES = [
     "interface-control-document.md",
     "risk-register.yaml",
     "digital-twin-use-case.md",
+    "portfolio-register.yaml",
+    "wbs-register.yaml",
+    "stage-gate-checklist.md",
+    "raci-matrix.yaml",
+    "balance-sheet.yaml",
+    "scenario-register.yaml",
+    "norms-register.yaml",
+    "plan-targets.yaml",
 ]
 REQUIRED_EXAMPLES = [
     "README.md",
@@ -59,6 +70,7 @@ REQUIRED_EXAMPLES = [
     "sysml-v2-sos-fragment.sysml",
     "archimate-programme-fragment.yaml",
     "linkml-instance-example.yaml",
+    "management-and-balance-example.yaml",
     "relations-and-traceability.md",
 ]
 CORE_FORBIDDEN_TOKENS = ["Омск", "Омское", "Киберплан", "57193", "КСИ", "СПДС"]
@@ -141,9 +153,38 @@ def validate_standard(root: Path = STANDARD_ROOT, errors: list[str] | None = Non
             for slot_name in ("canonical_id", "kind", "name", "status", "provenance"):
                 if slot_name not in slots:
                     errors.append(f"{schema_path}: нет слота {slot_name}")
+            for class_name in (
+                "Portfolio", "Project", "WorkPackage", "Task", "Milestone", "StageGate",
+                "Dependency", "Deliverable", "Risk", "RoleAssignment", "Kpi", "Observation", "BudgetLine",
+                "VerificationEvidence", "BalanceSheet", "BalanceLine", "ResourceNode",
+                "NormativeCoeff", "ScenarioSet", "BalanceModel", "PlanTarget",
+                "ResourceCapacity", "Constraint", "PriceIndex",
+            ):
+                if class_name not in classes:
+                    errors.append(f"{schema_path}: нет класса {class_name}")
+                else:
+                    for slot_name in classes[class_name].get("slots", []) or []:
+                        if slot_name not in slots:
+                            errors.append(f"{schema_path}: класс {class_name} ссылается на неизвестный слот {slot_name}")
+            for slot_name in (
+                "parent", "depends_on", "dependency_type", "gate_decision", "responsibility",
+                "balance_type", "unit_regime", "resource_ref", "coefficient_value",
+                "scenario_ref", "sot_ref", "unit", "period", "provenance", "value_kind",
+            ):
+                if slot_name not in slots:
+                    errors.append(f"{schema_path}: нет слота {slot_name}")
             enums = schema.get("enums") or {}
-            if "LifecycleStatus" not in enums or "ProvenanceStatus" not in enums:
-                errors.append(f"{schema_path}: нет enum LifecycleStatus/ProvenanceStatus")
+            for enum_name in (
+                "LifecycleStatus", "ProvenanceStatus", "DependencyType", "GateDecision",
+                "RaciRole", "BalanceType", "UnitRegime", "ResourceNodeKind", "ValueKind",
+            ):
+                if enum_name not in enums:
+                    errors.append(f"{schema_path}: нет enum {enum_name}")
+            if "ProvenanceStatus" in enums:
+                allowed_prov = {"source", "standard_ref", "catalog_ref", "assumption", "calculation", "simulation", "test", "estimate_tbd"}
+                actual_prov = set(enums["ProvenanceStatus"].get("permissible_values") or {})
+                if actual_prov != allowed_prov:
+                    errors.append(f"{schema_path}: ProvenanceStatus должен содержать {sorted(allowed_prov)}")
 
     templates_dir = root / "templates"
     _check_required_files(templates_dir, REQUIRED_TEMPLATES, errors)

@@ -1,0 +1,36 @@
+# Шаблон балансового листа (OKSM-BALANCE)
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+balance_sheet:
+  canonical_id: "demo:balance_sheet:example"
+  name: "Пример баланса"
+  balance_type: material   # interindustry | material | energy | labor | financial | territorial | transport | natural_resource
+  unit_regime: physical    # physical | monetary | hybrid
+  period: "YYYY"
+  territory_ref: "demo:system:territory"
+  scenario_ref: "demo:scenario_set:baseline"
+  model_ref: "demo:balance_model:example"
+  sot_ref: "TBD"
+  status: draft
+  owner: "TBD"
+  source_ref: "TBD"
+  provenance:
+    provenance_status: calculation
+    provenance_source_ref: "TBD"
+    provenance_note: "Указать версию модели, входные данные и допущения"
+lines:
+  - canonical_id: "demo:balance_line:example"
+    resource_ref: "demo:resource_node:example"
+    supply_total: null
+    demand_total: null
+    stock_delta: null
+    import_in: null
+    export_out: null
+    loss: null
+    deficit_surplus: null
+    confidence_low: null
+    confidence_high: null
+    unit: "TBD"
+    scenario_ref: "demo:scenario_set:baseline"
+    status: draft
+    source_ref: "TBD"

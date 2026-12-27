@@ -1,0 +1,18 @@
+# Шаблон реестра нормативов/коэффициентов (OKSM-BALANCE)
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+norms:
+  - canonical_id: "demo:normative_coeff:example"
+    input_resource: "demo:resource_node:example_in"
+    output_element: "demo:resource_node:example_out"
+    coefficient_value: 0.0
+    unit_ratio: "TBD"
+    valid_from: "YYYY-MM-DD"
+    valid_to: "YYYY-MM-DD"
+    source_standard: "TBD"
+    status: draft
+    owner: "TBD"
+    source_ref: "TBD"
+    provenance:
+      provenance_status: standard_ref
+      provenance_source_ref: "TBD"
