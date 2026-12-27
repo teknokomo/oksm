@@ -5,19 +5,19 @@
 - **Владелец:** архитектор стандарта/метапроекта
 
 ## Контекст
-Стандарт создавался под рабочим названием Metaproject Engineering Standard (MPS) внутри репозитория `universo-medio`. 27.12.2026 пользователь утвердил именное название, связанное с Омском и Киберпланом: **ОКСМ / OKSM**. Для развития стандарта как самостоятельного артефакта нужен отдельный репозиторий GitHub в организации `teknokomo`.
+Стандарт создавался под рабочим названием Metaproject Engineering Standard (MPS). 27.12.2026 пользователь утвердил именное название, связанное с Омском и Киберпланом: **ОКСМ / OKSM**. Для развития стандарта как самостоятельного артефакта нужен отдельный репозиторий GitHub в организации `teknokomo`.
 
 ## Решение
 1. Официальное название: **ОКСМ — Омский киберплановый стандарт метапроектов** / **OKSM — Omsk Kiberplan Standard for Metaprojects**. Аббревиатуры совпадают по транслитерации: О-К-С-М → O-K-S-M (латинское написание `Kiberplan` с `K` сохраняет соответствие).
 2. Полное описание метода: **федеративная модельно-ориентированная инженерия метапроектов и территорий** / **Federated Model-Based Engineering of Metaprojects and Territories**.
-3. Стандарт размещается в отдельном репозитории [`teknokomo/oksm`](https://github.com/teknokomo/oksm). Универсальное ядро остаётся territory-agnostic; омская специфика вынесена в отдельный репозиторий [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk) (см. ADR-0005): профиль `profiles/omsk/` (OMSK-MEA) и реализация `omsk-meta-core/`. Материалы исследований хранятся вне репозиториев стандарта (Universe Medio, `docs/research/`).
+3. Стандарт размещается в отдельном репозитории [`teknokomo/oksm`](https://github.com/teknokomo/oksm). Универсальное ядро остаётся territory-agnostic; омская специфика вынесена в отдельный репозиторий [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk) (см. ADR-0005): профиль `profiles/omsk/` (OMSK-MEA) и реализация `omsk-meta-core/`.
 4. README ведётся на двух языках: английский `README.md` (основной) и русский `README.ru.md`.
 5. Историческое название Metaproject Engineering Standard (MPS) сохраняется только в истории и CHANGELOG; новое каноническое имя — OKSM / ОКСМ.
 
 ## Последствия
 - В нормативных разделах универсального ядра (`docs/*.md`) сохраняется запрет на специфику профиля (названия регионов, национальных нормативов, платформ и т.п.); именование OKSM / ОКСМ не отменяет территориальную нейтральность правил.
 - Валидатор и тесты стандарта находятся в репозитории OKSM; проверка реализации выполняется отдельной командой `project` с явным путём к `omsk-meta-core`.
-- Профиль OMSK-MEA и реализация `omsk-meta-core/` находятся в репозитории `oksm-omsk` (ADR-0005); материалы исследований — вне репозиториев стандарта (Universe Medio, `docs/research/`).
+- Профиль OMSK-MEA и реализация `omsk-meta-core/` находятся в репозитории `oksm-omsk` (ADR-0005).
 
 ## Проверка
-`python3 validators/validate.py all` и `python3 -m unittest discover -s tests -v` в репозитории OKSM; интеграционная проверка реализации — из репозитория Universe Medio командой `python3 ../oksm/validators/validate.py project omsk-meta-core --profile ../oksm/profiles/omsk`.
+`python3 validators/validate.py all` и `python3 -m unittest discover -s tests -v` в репозитории OKSM; проверка внешнего профиля/реализации — командами `profile` и `project`.

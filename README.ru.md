@@ -1,28 +1,42 @@
+🇬🇧 [English](README.md) | 🇷🇺 **Русский**
+
+[![Version](https://img.shields.io/badge/version-0.1.0-blue)](VERSION)
+[![License: Omsk Open License](https://img.shields.io/badge/license-Omsk%20Open%20License-green)](LICENSE.md)
+
+![Технокомо — 73-й Меридиан](docs/assets/teknokomo-om73-ru.jpg)
+
+## Разработчики
+
+Разработано [Вселенская Гвардия (Текнокомо)](https://universo.pro/). Автор Владимир Левадный.
+
+Сделано при поддержке [Консорциума «73-й Меридиан»](https://om73.ru).
+
 # ОКСМ — Омский киберплановый стандарт метапроектов
 
 **OKSM — Omsk Kiberplan Standard for Metaprojects**
 
 **Федеративная модельно-ориентированная инженерия метапроектов и территорий**
 
-Статус: **0.1.0 (draft)** — рабочая версия универсального ядра, выделенная 27.12.2026 и перенесённая в отдельный репозиторий [`teknokomo/oksm`](https://github.com/teknokomo/oksm).
+Статус: **0.1.0 (draft)**.
 
-Это **универсальное ядро** (territory-agnostic) для описания и проектирования крупных метапроектов и территорий как федеративной системы систем. Профили территорий и реализации ведутся в отдельных репозиториях; первый профиль — **OMSK-MEA** в [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk) (`profiles/omsk/`, там же эталонная реализация `omsk-meta-core/`). Материалы исследований и сырые отчёты глубоких исследований хранятся вне репозиториев стандарта — в локальном рабочем пространстве Universe Medio (`docs/research/`).
+Это **универсальное ядро** (territory-agnostic) для описания и проектирования крупных метапроектов и территорий как федеративной системы систем. Профили территорий и реализации ведутся в отдельных репозиториях; первый профиль — **OMSK-MEA** в [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk) (`profiles/omsk/`, там же эталонная реализация `omsk-meta-core/`).
 
-> Главный вывод исследований 26–27.12.2026: единой готовой методологии «на весь мегаполис» не существует. Профессиональный подход — федеративная композиция открытых доменных стандартов с тонким семантическим ядром (канонические ID + онтология LinkML + граф как read-model + процессы жизненного цикла). OKSM не заменяет ISO/ГОСТ/SysML/IFC/ArchiMate, а определяет, как их согласованно применять.
+> Принцип проектирования: единой готовой методологии «на весь мегаполис» не существует. Профессиональный подход — федеративная композиция открытых доменных стандартов с тонким семантическим ядром (канонические ID + онтология LinkML + граф как read-model + процессы жизненного цикла). OKSM не заменяет ISO/ГОСТ/SysML/IFC/ArchiMate, а определяет, как их согласованно применять.
 
 ## Структура репозитория
 
 ```text
 oksm/
-├── README.md, README.ru.md, AGENTS.md, VERSION, CHANGELOG.md
+├── README.md, README.ru.md, AGENTS.md, CLAUDE.md, LICENSE.md, LICENSE-RU.md, VERSION, CHANGELOG.md
 ├── docs/                    # нормативные разделы универсального ядра (L0–L6, SoT, ID, governance, conformance, риски)
 ├── schemas/linkml/oksm_core.yaml
 ├── templates/               # шаблоны документов и реестров
 ├── profiles/README.md       # где живут профили территорий (первый: OMSK-MEA в oksm-omsk)
 ├── validators/validate.py   # проверки стандарта/профиля/реализации
 ├── examples/                # примеры нотаций, ID-политики и provenance
+├── experimental/            # информационные экспериментальные паттерны расширения (вне conformance)
 ├── tests/                   # тесты стандарта
-└── decisions/               # ADR (разделение уровней, ID-политика, версионирование, имя OKSM, репозитории территорий)
+└── decisions/               # ADR (разделение уровней, ID-политика, версионирование, имя OKSM, репозитории территорий, экспериментальные паттерны)
 ```
 
 ## Разделение: стандарт, профиль, реализация
@@ -67,12 +81,16 @@ python3 validators/validate.py project ../oksm-omsk/omsk-meta-core --profile ../
 - Выделение омской работы в `oksm-omsk` закреплено в [`decisions/ADR-0005-territory-repositories.md`](decisions/ADR-0005-territory-repositories.md).
 - English README: [`README.md`](README.md).
 
-## Основание
+## Экспериментальные паттерны расширения
 
-Глубокие исследования 26–27.12.2026 (Gemini Deep Research + ChatGPT Deep Research), их сравнение и источники хранятся вне репозиториев стандарта — в локальном рабочем пространстве Universe Medio (`docs/research/2026-12-27-metropolis-documentation-methodology/`).
+Каталог [`experimental/`](experimental/README.md) содержит **экспериментальные паттерны расширения (EEP)** — информационные, не нормативные архитектурные паттерны, ещё не прошедшие формализацию и пилот. Они **не входят в conformance OKSM** и не изменяют `docs/00–09`, `schemas/linkml/oksm_core.yaml` и `validate.py standard`; правила закреплены в [`decisions/ADR-0006-experimental-extension-patterns.md`](decisions/ADR-0006-experimental-extension-patterns.md).
+
+- [EEP-001 — Interpretation and Evidence Overlay (IEO) / Слой трактовок и доказательств](experimental/eep-001-interpretation-evidence-overlay/README.md) — экспериментальный паттерн неавторитетного слоя трактовок и доказательств поверх SoT (техническая основа «трактовочной сети»).
 
 ## Связанные документы
 
 - Профиль OMSK-MEA и эталонная реализация: [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk)
 - Гид по каталогу профилей: [`profiles/README.md`](profiles/README.md)
-- Инструкции для агентов в этом репозитории: [`AGENTS.md`](AGENTS.md)
+- Экспериментальные паттерны расширения (информационно): [`experimental/README.md`](experimental/README.md)
+- Инструкции для агентов: [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md)
+- Лицензия: [`LICENSE.md`](LICENSE.md) (English) / [`LICENSE-RU.md`](LICENSE-RU.md) (русский)

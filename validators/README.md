@@ -5,7 +5,7 @@
 ```bash
 python3 validators/validate.py standard
 python3 validators/validate.py profile profiles/omsk
-python3 validators/validate.py project ../universo-medio/omsk-meta-core --profile profiles/omsk
+python3 validators/validate.py project ../oksm-omsk/omsk-meta-core --profile profiles/omsk
 python3 validators/validate.py all
 ```
 

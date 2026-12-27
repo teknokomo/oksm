@@ -4,7 +4,7 @@
 Использование:
   python3 validators/validate.py standard
   python3 validators/validate.py profile profiles/omsk
-  python3 validators/validate.py project ../universo-medio/omsk-meta-core --profile profiles/omsk
+  python3 validators/validate.py project ../oksm-omsk/omsk-meta-core --profile profiles/omsk
   python3 validators/validate.py all
 
 Проверки не заменяют LinkML/StrictDoc/SysML/IDS-валидаторы, а контролируют
@@ -220,7 +220,7 @@ def validate_profile(profile_dir: Path, errors: list[str] | None = None) -> list
         try:
             path.relative_to(standard_root)
         except ValueError:
-            # Внешняя ссылка на реализацию/реестры (например, ../universo-medio/omsk-meta-core):
+            # Внешняя ссылка на реализацию/реестры (например, ../oksm-omsk/omsk-meta-core):
             # существование проверяется при validate_project, а не при автономной проверке профиля.
             return
         exists = path.is_file() if require_file else path.exists()
@@ -428,7 +428,7 @@ def main(argv: list[str] | None = None) -> int:
     p_profile = sub.add_parser("profile")
     p_profile.add_argument("path", nargs="?", default=str(STANDARD_ROOT / "profiles" / "omsk"))
     p_project = sub.add_parser("project")
-    p_project.add_argument("path", help="путь к каталогу реализации (например, ../universo-medio/omsk-meta-core)")
+    p_project.add_argument("path", help="путь к каталогу реализации (например, ../oksm-omsk/omsk-meta-core)")
     p_project.add_argument("--profile", default=None)
     sub.add_parser("all")
     args = parser.parse_args(argv)
