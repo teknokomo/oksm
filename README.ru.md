@@ -121,6 +121,7 @@ oksm/
 ├── profiles/README.md       # где живут профили территорий (первый: OMSK-MEA в oksm-omsk)
 ├── validators/validate.py   # проверки стандарта/профиля/реализации
 ├── examples/                # примеры нотаций, ID/provenance, фрагменты управления и балансов
+├── research/                # ненормативные исследовательские приложения: обоснования, обзоры, источники
 ├── experimental/            # информационные экспериментальные паттерны расширения (вне conformance)
 ├── tests/                   # тесты стандарта
 └── decisions/               # ADR (разделение уровней, ID-политика, версионирование, имя OKSM, репозитории территорий, экспериментальные паттерны, контуры управления и балансов)
@@ -172,6 +173,7 @@ python3 validators/validate.py project ../oksm-omsk/omsk-meta-core --profile ../
 - OKSM-BALANCE — экономика, ресурсы и плановые балансы: [`docs/12-economic-balances.md`](docs/12-economic-balances.md)
 - Профиль OMSK-MEA и эталонная реализация: [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk)
 - Гид по каталогу профилей: [`profiles/README.md`](profiles/README.md)
+- Исследовательские приложения (ненормативно): [`research/README.md`](research/README.md)
 - Экспериментальные паттерны расширения (информационно): [`experimental/README.md`](experimental/README.md)
 - Инструкции для агентов: [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md)
 - Лицензия: [`LICENSE.md`](LICENSE.md) (English) / [`LICENSE-RU.md`](LICENSE-RU.md) (русский)

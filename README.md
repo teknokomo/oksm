@@ -121,6 +121,7 @@ oksm/
 ├── profiles/README.md       # where territory profiles live (first: OMSK-MEA in oksm-omsk)
 ├── validators/validate.py   # standard/profile/implementation checks
 ├── examples/                # example notations, ID/provenance, delivery and balance fragments
+├── research/                # non-normative research annexes: methodology basis, reviews, sources
 ├── experimental/            # informative Experimental Extension Patterns (not part of conformance)
 ├── tests/                   # standard tests
 └── decisions/               # ADRs (separation, ID policy, versioning, OKSM name, territory repositories, experimental patterns, execution/balance overlays)
@@ -172,6 +173,7 @@ The [`experimental/`](experimental/README.md) directory contains **Experimental 
 - OKSM-BALANCE — economy, resources and planning balances: [`docs/12-economic-balances.md`](docs/12-economic-balances.md)
 - OMSK-MEA profile and reference implementation: [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk)
 - Profile directory guide: [`profiles/README.md`](profiles/README.md)
+- Research annexes (non-normative): [`research/README.md`](research/README.md)
 - Experimental extension patterns (informative): [`experimental/README.md`](experimental/README.md)
 - Agent instructions: [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md)
 - License: [`LICENSE.md`](LICENSE.md) (English) / [`LICENSE-RU.md`](LICENSE-RU.md) (Russian)

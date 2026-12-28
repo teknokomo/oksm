@@ -92,6 +92,26 @@ class StandardTests(unittest.TestCase):
         for token in validate.CORE_FORBIDDEN_TOKENS:
             self.assertNotIn(token, core_texts)
 
+    def test_research_folder_public_safe(self):
+        research = STANDARD_ROOT / "research"
+        self.assertTrue((research / "README.md").is_file())
+        subdirs = [p for p in research.iterdir() if p.is_dir() and not p.name.startswith(".")]
+        self.assertGreaterEqual(len(subdirs), 2)
+        for sub in subdirs:
+            self.assertTrue((sub / "README.md").is_file(), sub)
+        texts = []
+        for path in sorted(research.rglob("*")):
+            if path.is_file():
+                texts.append(path.read_text(encoding="utf-8"))
+        joined = "\n".join(texts)
+        lowered = joined.lower()
+        for token in (
+            "/home/", "@gmail", "chat_id", "chat_url", "universo-research", "universo-medio",
+            "gitverse.ru", "gemini", "chatgpt", "upstream-universo",
+        ):
+            self.assertNotIn(token, lowered, token)
+        self.assertIsNone(re.search(r"[\ue000-\uf8ff\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]", joined))
+
     def test_bilingual_readmes_and_identity(self):
         en = (STANDARD_ROOT / "README.md").read_text(encoding="utf-8")
         ru = (STANDARD_ROOT / "README.ru.md").read_text(encoding="utf-8")

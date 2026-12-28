@@ -114,9 +114,14 @@ def validate_standard(root: Path = STANDARD_ROOT, errors: list[str] | None = Non
     if not root.is_dir():
         errors.append(f"нет каталога стандарта: {root}")
         return errors
-    for name in ("README.md", "AGENTS.md", "VERSION", "CHANGELOG.md"):
+    for name in ("README.md", "AGENTS.md", "VERSION", "CHANGELOG.md", "research/README.md"):
         if not (root / name).is_file():
             errors.append(f"отсутствует {root / name}")
+    research_dir = root / "research"
+    if research_dir.is_dir():
+        for sub in sorted(p for p in research_dir.iterdir() if p.is_dir() and not p.name.startswith(".")):
+            if not (sub / "README.md").is_file():
+                errors.append(f"в research/{sub.name} отсутствует README.md")
     version_file = root / "VERSION"
     version = version_file.read_text(encoding="utf-8").strip() if version_file.is_file() else ""
     if not SEMVER_RE.match(version):
