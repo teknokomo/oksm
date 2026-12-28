@@ -1,6 +1,6 @@
 🇬🇧 [English](README.md) | 🇷🇺 **Русский**
 
-[![Version](https://img.shields.io/badge/version-0.1.0-blue)](VERSION)
+[![Version](https://img.shields.io/badge/version-0.1.0--alpha-blue)](VERSION)
 [![License: Omsk Open License](https://img.shields.io/badge/license-Omsk%20Open%20License-green)](LICENSE.md)
 
 ![Технокомо — 73-й Меридиан](docs/assets/teknokomo-om73-ru.jpg)
@@ -17,7 +17,7 @@
 
 **Федеративная модельно-ориентированная инженерия и управляемое исполнение метапроектов и территорий**
 
-Статус: **0.1.0 (draft)**.
+Статус: **0.1.0 Alpha (2026-12-28)**.
 
 OKSM (ОКСМ) — открытый, не зависящий от территории стандарт **моделирования, инженерии и управляемого исполнения метапроектов любого масштаба**: от одной идеи до мельчайших частей, операций и обратных связей. Он объединяет системную модель, модель работ, governance, экономико-ресурсную модель, модель доказательств и цифровую нить в федеративную систему систем. Профили территорий и реализации ведутся в отдельных репозиториях; первый профиль — **OMSK-MEA** в [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk) (`profiles/omsk/`, там же эталонная реализация `omsk-meta-core/`).
 
@@ -78,7 +78,7 @@ OKSM не отменяет традиционные плановые докум�
 
 ## Больше, чем проектирование: управление исполнением и плановые балансы
 
-OKSM — **не только стандарт проектирования**. Текущий черновик (0.1.0) включает два нормативных контура, сохраняя компактность ядра:
+OKSM — **не только стандарт проектирования**. Текущий альфа-релиз (0.1.0) включает два нормативных контура, сохраняя компактность ядра:
 
 ### OKSM-EXEC — управление портфелем, программами, проектами, WBS и задачами
 
@@ -160,7 +160,7 @@ python3 validators/validate.py project ../oksm-omsk/omsk-meta-core --profile ../
 - Полное описание метода: **федеративная модельно-ориентированная инженерия и управляемое исполнение метапроектов и территорий**.
 - Историческое рабочее название: Metaproject Engineering Standard (MPS); переименование и выделение в отдельный репозиторий закреплены в [`decisions/ADR-0004-oksm-name-and-standalone-repo.md`](decisions/ADR-0004-oksm-name-and-standalone-repo.md).
 - Выделение омской работы в `oksm-omsk` закреплено в [`decisions/ADR-0005-territory-repositories.md`](decisions/ADR-0005-territory-repositories.md).
-- Контуры управления исполнением и балансов (черновик 0.1.0) закреплены в [`decisions/ADR-0007-execution-and-balance-overlays.md`](decisions/ADR-0007-execution-and-balance-overlays.md).
+- Контуры управления исполнением и балансов (альфа-релиз 0.1.0) закреплены в [`decisions/ADR-0007-execution-and-balance-overlays.md`](decisions/ADR-0007-execution-and-balance-overlays.md).
 - English README: [`README.md`](README.md).
 
 ## Экспериментальные паттерны расширения

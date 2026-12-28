@@ -1,6 +1,6 @@
 🇬🇧 **English** | 🇷🇺 [Русский](README.ru.md)
 
-[![Version](https://img.shields.io/badge/version-0.1.0-blue)](VERSION)
+[![Version](https://img.shields.io/badge/version-0.1.0--alpha-blue)](VERSION)
 [![License: Omsk Open License](https://img.shields.io/badge/license-Omsk%20Open%20License-green)](LICENSE.md)
 
 ![Teknokomo — 73rd Meridian](docs/assets/teknokomo-om73-en.jpg)
@@ -17,7 +17,7 @@ Made with the support of the [73rd Meridian Consortium](https://om73.ru).
 
 **Federated Model-Based Engineering and Managed Delivery of Metaprojects and Territories**
 
-Status: **0.1.0 (draft)**.
+Status: **0.1.0 Alpha (2026-12-28)**.
 
 OKSM is an open, territory-agnostic standard for **modeling, engineering and managed delivery of metaprojects of any scale** — from a single idea to the smallest parts, operations and feedback loops. It combines a system model, a work model, governance, an economic/resource model, an evidence model and a digital thread into a federated System of Systems. Territory-specific profiles and implementations live in separate repositories; the first profile is **OMSK-MEA** in [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk) (`profiles/omsk/`, with the reference implementation `omsk-meta-core/`).
 
@@ -78,7 +78,7 @@ OKSM does not discard traditional planning documents — it gives each of them a
 
 ## More than design: delivery management and planning balances
 
-OKSM is **not only a design standard**. The current draft (0.1.0) includes two normative contours while keeping the core compact:
+OKSM is **not only a design standard**. The current alpha release (0.1.0) includes two normative contours while keeping the core compact:
 
 ### OKSM-EXEC — portfolio, programme, project, WBS and task management
 
@@ -160,7 +160,7 @@ python3 validators/validate.py project ../oksm-omsk/omsk-meta-core --profile ../
 - Full method descriptor: **Federated Model-Based Engineering and Managed Delivery of Metaprojects and Territories**.
 - Historical working name: Metaproject Engineering Standard (MPS); renamed and moved to the standalone repository by [`decisions/ADR-0004-oksm-name-and-standalone-repo.md`](decisions/ADR-0004-oksm-name-and-standalone-repo.md).
 - Separation of territory-specific work into `oksm-omsk` is recorded in [`decisions/ADR-0005-territory-repositories.md`](decisions/ADR-0005-territory-repositories.md).
-- Execution and balance contours (0.1.0 draft) are recorded in [`decisions/ADR-0007-execution-and-balance-overlays.md`](decisions/ADR-0007-execution-and-balance-overlays.md).
+- Execution and balance contours (0.1.0 alpha) are recorded in [`decisions/ADR-0007-execution-and-balance-overlays.md`](decisions/ADR-0007-execution-and-balance-overlays.md).
 - Russian README: [`README.ru.md`](README.ru.md).
 
 ## Experimental extension patterns

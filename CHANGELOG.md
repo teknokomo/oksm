@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.1.0] — 2026-12-28 (Alpha)
+
 ### Added
 - Агентская инфраструктура OKSM: компактный `AGENTS.md` (контракт `read/analyze/propose`, human gates, вертикальные срезы), `CLAUDE.md` (`@AGENTS.md`), `GEMINI.md`, `docs/agent-development.md`.
 - 14 MVP Agent Skills в `.agents/skills/` (core contract, impact analysis, SoT/ID, provenance, LinkML, requirements/traceability, OKSM-EXEC, OKSM-BALANCE, governance ADR/CR, conformance audit, reviewer, security/privacy, CI verification, IEO EEP-001), роли в `.agents/roles/`, стартовый eval-набор `.agents/evals/`.
@@ -22,15 +24,6 @@
 - Раздел `experimental/` — информационные экспериментальные паттерны расширения (EEP), не входящие в conformance; первый паттерн — `EEP-001 Interpretation and Evidence Overlay (IEO) / Слой трактовок и доказательств`.
 - ADR-0006 «Экспериментальные паттерны расширения»: правила регистрации, статусы и порядок вынесения паттернов из experimental.
 - Шаблон оформления README (переключатель языков, баннеры, бейджи, раздел разработчиков) и агентские файлы `AGENTS.md` / `CLAUDE.md`.
-
-### Changed
-- `docs/00-concepts.md`, `docs/01-levels.md` (оси L/W/T/E и три сквозных контура), `docs/02-source-of-truth.md` (разделение объектной/управленческой/экономической истины, LegalArtifact), `docs/03-identifiers.md` (словарь отношений работ и балансов), `docs/04`, `docs/05`, `docs/06`, `docs/07`, `docs/08`, `docs/09` согласованы с новыми контурами черновика OKSM (0.1.0).
-- Валидатор и тесты проверяют новые документы, классы/перечисления схемы, шаблоны и примеры.
-- Формулировка разработчиков в README: `Universal Guard (Teknokomo)` (вместо транслитерации).
-
-## [0.1.0] — 2026-12-27
-
-### Added
 - Выделено универсальное ядро стандарта из первоначального черновика (27.12.2026).
 - Нормативные разделы `docs/00-concepts.md` … `docs/09-risks.md`: уровни L0–L6, source of truth, канонические ID и алиасы, комплекс документации, стек/форматы, governance/ИИ, conformance, пилотный план, риски.
 - Профиль OMSK-MEA (`profiles/omsk/` в репозитории `oksm-omsk`): территория, 20 направлений реновации (ссылка на реализацию), российский нормативный слой, пилотные срезы, Киберплан/Universo Platformo.
@@ -38,12 +31,15 @@
 - ADR-0001 (разделение стандарта/профиля/реализации), ADR-0002 (ID-политика), ADR-0003 (версионирование и conformance), ADR-0004 (имя OKSM / ОКСМ и отдельный репозиторий).
 - Двуязычный README: `README.md` (English) и `README.ru.md` (русский).
 
-### Fixed
-- QA 27.12.2026: пример provenance в `docs/03-identifiers.md` приведён к слотам LinkML (`provenance_status`/`provenance_source_ref`); убрана привязка к омскому профилю из `docs/00-concepts.md`; актуализированы ссылки в README реализации и корневом README.
-
 ### Changed
+- `docs/00-concepts.md`, `docs/01-levels.md` (оси L/W/T/E и три сквозных контура), `docs/02-source-of-truth.md` (разделение объектной/управленческой/экономической истины, LegalArtifact), `docs/03-identifiers.md` (словарь отношений работ и балансов), `docs/04`, `docs/05`, `docs/06`, `docs/07`, `docs/08`, `docs/09` согласованы с новыми контурами черновика OKSM (0.1.0).
+- Валидатор и тесты проверяют новые документы, классы/перечисления схемы, шаблоны и примеры.
+- Формулировка разработчиков в README: `Universal Guard (Teknokomo)` (вместо транслитерации).
 - Стандарт получил официальное имя **OKSM / ОКСМ — Omsk Kiberplan Standard for Metaprojects / Омский киберплановый стандарт метапроектов**; историческое имя Metaproject Engineering Standard (MPS) сохранено в истории.
 - Схема переименована: `schemas/linkml/metaproject_core.yaml` → `schemas/linkml/oksm_core.yaml`, id/prefix приведены к `oksm`.
 - Стандарт выделен в отдельный репозиторий [`teknokomo/oksm`](https://github.com/teknokomo/oksm).
 - Валидатор и тесты переведены на автономный репозиторий: `all` проверяет стандарт и профили; проверка реализации — отдельной командой `project <path> --profile profiles/<name>`.
 - Омская работа по стандарту (профиль OMSK-MEA, эталонная реализация `omsk-meta-core/`) вынесена в отдельный репозиторий [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk); в `oksm` осталось только универсальное ядро и `profiles/README.md` с перечнем профилей (ADR-0005).
+
+### Fixed
+- QA 27.12.2026: пример provenance в `docs/03-identifiers.md` приведён к слотам LinkML (`provenance_status`/`provenance_source_ref`); убрана привязка к омскому профилю из `docs/00-concepts.md`; актуализированы ссылки в README реализации и корневом README.
