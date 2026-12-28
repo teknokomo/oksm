@@ -12,3 +12,4 @@ venv/
 /.claude/skills/
 /.cache/
 /l1-report.json
+/agent-runs/

@@ -46,6 +46,7 @@ REQUIRED_AGENT_FILES = [
     "templates/agent/plan.md",
     "templates/agent/review.yaml",
     "scripts/agent-guards/verify.py",
+    "scripts/agent-guards/new_task.py",
     "scripts/claude_skills_bridge.py",
 ]
 
@@ -168,8 +169,8 @@ def check_skills(errors: list[str]) -> None:
                 errors.append(f"{rel}: битая относительная ссылка: {target}")
     if len(names) != len(set(names)):
         errors.append("дублирующиеся имена Skills")
-    if len(names) < 14:
-        errors.append(f"ожидается не менее 14 MVP Skills, найдено {len(names)}")
+    if len(names) < 27:
+        errors.append(f"ожидается не менее 27 Skills (P0+P1), найдено {len(names)}")
     if total_desc > 8000:
         errors.append(f"суммарные description Skills {total_desc} > 8000 (ориентир Codex)")
 
@@ -186,6 +187,25 @@ def check_yaml_templates(errors: list[str]) -> None:
                 errors.append(f"{path.relative_to(ROOT)}: YAML должен быть словарём")
         except Exception as exc:
             errors.append(f"{path.relative_to(ROOT)}: YAML не читается: {exc}")
+    evals_file = ROOT / ".agents" / "evals" / "oksm-mvp-evals.yaml"
+    if evals_file.is_file():
+        try:
+            data = yaml.safe_load(evals_file.read_text(encoding="utf-8")) or {}
+            skill_names = {p.name for p in (ROOT / ".agents" / "skills").iterdir() if p.is_dir() and not p.name.startswith(".")}
+            seen_ids: set[str] = set()
+            for item in data.get("evals", []) or []:
+                if not isinstance(item, dict):
+                    errors.append("evals: элемент должен быть словарём")
+                    continue
+                eid = str(item.get("id", ""))
+                if not eid or eid in seen_ids:
+                    errors.append(f"evals: пустой или дублирующийся id {eid!r}")
+                seen_ids.add(eid)
+                for sk in item.get("expect_skills", []) or []:
+                    if sk not in skill_names:
+                        errors.append(f"evals/{eid}: неизвестный Skill {sk!r}")
+        except Exception as exc:
+            errors.append(f"evals: ошибка проверки: {exc}")
 
 
 def run_command(cmd: list[str], timeout: int = 180) -> tuple[int, str, str]:

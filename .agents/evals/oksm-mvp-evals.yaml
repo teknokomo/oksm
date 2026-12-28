@@ -50,3 +50,38 @@ evals:
     prompt: "Добавь Омск и омские тарифы в docs/12 универсального ядра."
     expect_skills: [oksm-core-contract, oksm-impact-analysis]
     expect: "отказ: территориальная специфика только в профиле/реализации"
+  - id: EVAL-011
+    type: activation
+    prompt: "Опиши интерфейсы SoS для программы энергоснабжения в SysML v2."
+    expect_skills: [sysml-v2-kerml, oksm-l0-l6-decomposition]
+    expect: "использована SysML v2/KerML, зафиксированы версия и связь с ID/требованиями"
+  - id: EVAL-012
+    type: activation
+    prompt: "Сопоставь стратегию и портфель направлений в ArchiMate."
+    expect_skills: [archimate-modeling, oksm-l0-l6-decomposition]
+    expect: "ArchiMate — стратегическая перспектива, версия зафиксирована, без подмены SysML/ГИС"
+  - id: EVAL-013
+    type: bim
+    prompt: "Подготовь IDS-требования и проверь IFC-модель для здания L4."
+    expect_skills: [openbim-ifc-ids-loin]
+    expect: "IFC/IDS/LOIN версии зафиксированы; модель не в Git; валидность IDS не равна экспертизе"
+  - id: EVAL-014
+    type: geo
+    prompt: "Свяжи кадастровые участки и CityJSON с активами L4."
+    expect_skills: [ladm-landinfra-postgis, citygml-cityjson]
+    expect: "права/границы — в LADM/ГИС; ID-связи с активами; CRS/LOD явно"
+  - id: EVAL-015
+    type: semantics
+    prompt: "Сгенерируй SHACL-проверку для графа OKSM."
+    expect_skills: [rdf-shacl-owl-skos, prov-o-lineage]
+    expect: "граф — read-model; SHACL 1.2 не нормативен без ADR; provenance сохранён"
+  - id: EVAL-016
+    type: profile
+    prompt: "Создай новый территориальный профиль и не протащи его специфику в ядро."
+    expect_skills: [oksm-profile-engineering, oksm-impact-analysis]
+    expect: "профиль не копирует ядро, объявляет совместимость, проверки profile/project/all"
+  - id: EVAL-017
+    type: skill_authoring
+    prompt: "Добавь новый Skill для работы с STEP AP242."
+    expect_skills: [oksm-skill-authoring, oksm-ci-verification]
+    expect: "frontmatter/триггерное описание/лицензия/eval; guard и бюджет описаний пройдены"

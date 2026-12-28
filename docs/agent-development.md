@@ -51,7 +51,7 @@ Issue/CR
 
 ## 4. Skills
 
-Канонические Skills репозитория лежат в `.agents/skills/<name>/SKILL.md` (формат Agent Skills). В текущем MVP (14 Skills):
+Канонические Skills репозитория лежат в `.agents/skills/<name>/SKILL.md` (формат Agent Skills). Реализованы P0 (14 Skills) и P1-набор нотаций/методологий (13 Skills), всего 27 Skills:
 
 | Skill | Назначение |
 | --- | --- |
@@ -70,9 +70,29 @@ Issue/CR
 | `oksm-ci-verification` | L1-команды, agent-guards, компактный `l1-report.json` |
 | `oksm-ieo-overlay` | Экспериментальный EEP-001: неавторитетный слой трактовок/доказательств |
 
+**P1 Skills (нотации, форматы, профили — 13 Skills):**
+
+| Skill | Назначение |
+| --- | --- |
+| `oksm-l0-l6-decomposition` | Границы L0–L6, оси L/W/T/E, различие PBS/SBS и WBS |
+| `oksm-profile-engineering` | Профили территорий/отраслей: совместимость, compliance, маппинги, отсутствие утечки специфики в ядро |
+| `sysml-v2-kerml` | SysML v2/KerML: SoS, системы, интерфейсы, версии и трассировка |
+| `archimate-modeling` | ArchiMate: стратегия/архитектура, viewpoints, связь с L0–L2 |
+| `openbim-ifc-ids-loin` | IFC 4.3, ISO 19650 CDE, IDS 1.0, LOIN; обмен BIM без хранения тяжёлых файлов в Git |
+| `citygml-cityjson` | CityGML 3.0 / CityJSON 2.0, LOD, CRS, связь с L3–L4 |
+| `ladm-landinfra-postgis` | LADM/ISO 19152-1:2024, LandInfra/InfraGML, PostGIS/GeoPackage, земля и права |
+| `bpmn-2-0` | BPMN 2.0: процессы L6, события/роли, связь с требованиями и KPI |
+| `rdf-shacl-owl-skos` | RDF/OWL/SKOS/SHACL-проекции и контролируемые словари |
+| `prov-o-lineage` | W3C PROV-O и сведения о происхождении данных/расчётов |
+| `reqif-interchange` | ReqIF 1.2: обмен требованиями со StrictDoc, roundtrip и сохранение ID/связей |
+| `oksm-docs-typst-publishing` | Генерация PDF/презентаций 16:9 через Typst/Touying без подмены SoT |
+| `oksm-skill-authoring` | Авторинг/обновление Skills, ролей и evals, безопасность и лицензии |
+
+**P2 (по мере пилотов, пока не создавались):** AAS/IEC 63278, FMI/SSP/OpenModelica, IEC CIM, NeTEx/GTFS/Transmodel, STEP AP242/QIF, LandInfra-расширения и др.
+
 **Правила Skill:** `description` содержит что делает + когда использовать; `SKILL.md` компактный (ориентир 150–300 строк, <5k токенов); подробности/шаблоны — в `references/`/`assets/`; детерминированные операции — в `scripts/`. Progressive disclosure: агент загружает только нужные Skills. Внешние Skills — quarantine, проверка origin/commit/лицензии/scripts/network, фиксация SHA-256; не копировать защищённые тексты ISO/IEC/OMG/Open Group.
 
-Каталог расширяется по мере пилотов: P1 — SysML v2/KerML, ArchiMate (с фиксированной версией), BPMN 2.0, IFC 4.3/IDS/ISO 19650, CityGML/CityJSON/PostGIS/LADM, RDF/SHACL/OWL/SKOS/PROV-O, профильные документы/Typst; P2 — AAS, FMI/SSP/OpenModelica, IEC CIM, NeTEx/GTFS, STEP AP242/QIF, LandInfra (только под конкретные пилоты).
+P2 Skills добавляются только под конкретные пилотные объекты/задачи. Каталог и версии references синхронизируются с актуальными стандартами через CR/ADR и eval (см. `oksm-skill-authoring`).
 
 ## 5. Артефакты задачи
 
@@ -84,7 +104,14 @@ Issue/CR
 - `templates/agent/review.yaml` — отчёт L2/L3-ревьюера;
 - `templates/agent/README.md` — как использовать.
 
-Для агента достаточно передавать ссылки на `task.yaml`, `impact.yaml`, `plan.md`, diff и `l1-report.json`, а не всю историю чата.
+Быстро создать каталог задачи `agent-runs/<change-id>/` из шаблонов:
+
+```bash
+python3 scripts/agent-guards/new_task.py --change-id TASK-042 \
+  --title "Add residual_tolerance to BalanceSheet" --type schema --risk high
+```
+
+Для агента достаточно передавать ссылки на `task.yaml`, `impact.yaml`, `plan.md`, diff и `l1-report.json`, а не всю историю чата. В GitHub добавлены `.github/PULL_REQUEST_TEMPLATE.md` и `.github/ISSUE_TEMPLATE/agent-task.yml`.
 
 ## 6. L1-проверки и CI
 
@@ -123,10 +150,10 @@ L2-ревьюер получает только `git diff`, `impact.yaml`, `plan
 
 Минимальный scorecard: `Requirement coverage`, `Applicable conformance coverage`, `Provenance completeness`, `Deterministic pass rate`, `Blocker/Critical escape`, `False conformance rate`, `Review iterations`, `Cycle time`, `Token/cost per accepted change`, `Human minutes per accepted change`, `Rework share`, `Skill trigger precision/recall`.
 
-Стартовый eval-набор — `.agents/evals/oksm-mvp-evals.yaml`; его нужно расширить до 20–30 mutation-задач (негативные кейсы: выдуманный норматив, конфликт SoT, смешение WBS/PBS, секрет/ПДн, breaking schema без миграции, запрещённая автономная запись baseline).
+Стартовый eval-набор — `.agents/evals/oksm-mvp-evals.yaml` (17 сценариев); его нужно расширить до 20–30 mutation-задач (негативные кейсы: выдуманный норматив, конфликт SoT, смешение WBS/PBS, секрет/ПДн, breaking schema без миграции, запрещённая автономная запись baseline).
 
 ## 10. Дорожная карта
 
 - **0–30 дней:** этот контракт, Skills MVP, шаблоны, `agent-guards`, CI L1, 2–3 пилотных изменения ядра/профиля, baseline метрик.
-- **31–60 дней:** L2-ревью обязательно для medium+, P1-Skills по реальным задачам, scaffolding-скрипты, 20–30 eval-задач, фиксация версий references.
+- **31–60 дней:** L2-ревью обязательно для medium+, P1-Skills (уже добавлены базовые нотации/профили — использовать и дополнять по реальным задачам), scaffolding-скрипты (добавлен `new_task.py`), 20–30 eval-задач (стартовый набор расширен до 17), фиксация версий references.
 - **61–90+ дней:** P2-Skills только под пилотные объекты, read-only MCP при необходимости, ночной аудит conformance/дрейфа Skills, процедура обновления Skills под OKSM 0.2.0, замер «до/после».

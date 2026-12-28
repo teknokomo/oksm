@@ -34,7 +34,7 @@ class AgentGuardsTests(unittest.TestCase):
 
     def test_skills_roles_templates_and_evals_exist(self):
         skill_dirs = sorted(p for p in (ROOT / ".agents" / "skills").iterdir() if p.is_dir())
-        self.assertGreaterEqual(len(skill_dirs), 14)
+        self.assertGreaterEqual(len(skill_dirs), 27)
         total_desc = 0
         for d in skill_dirs:
             skill = d / "SKILL.md"
@@ -57,12 +57,13 @@ class AgentGuardsTests(unittest.TestCase):
         evals = yaml.safe_load((ROOT / ".agents" / "evals" / "oksm-mvp-evals.yaml").read_text(encoding="utf-8"))
         self.assertGreaterEqual(len(evals.get("evals", [])), 8)
 
-    def test_claude_bridge_script_runs(self):
-        proc = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "claude_skills_bridge.py"), "--help"],
-            capture_output=True, text=True, cwd=str(ROOT),
-        )
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+    def test_agent_scripts_help(self):
+        for script in ("scripts/claude_skills_bridge.py", "scripts/agent-guards/new_task.py"):
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / script), "--help"],
+                capture_output=True, text=True, cwd=str(ROOT),
+            )
+            self.assertEqual(proc.returncode, 0, script + "\n" + proc.stdout + proc.stderr)
 
 
 if __name__ == "__main__":

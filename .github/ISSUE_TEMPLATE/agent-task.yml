@@ -1,0 +1,58 @@
+name: Agent task / change request
+description: Задача на изменение OKSM с impact analysis и проверками
+title: "[task] "
+labels: []
+body:
+  - type: input
+    id: change_id
+    attributes:
+      label: Change ID
+      description: "Например: TASK-042 или CR-007"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Цель и проверяемый результат
+      description: Что должно измениться и как проверить готовность
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Класс риска
+      options:
+        - low
+        - medium
+        - high
+        - critical
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Тип изменения
+      options:
+        - docs
+        - schema
+        - template
+        - validator
+        - tests
+        - profile
+        - research
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Предварительное влияние
+      description: Затронутые docs / LinkML / templates / validators / tests / C-xx / совместимость / human gates
+  - type: checkboxes
+    id: setup
+    attributes:
+      label: Перед началом
+      options:
+        - label: Созданы task/impact/plan (templates/agent или scripts/agent-guards/new_task.py)
+        - label: Загружены только релевантные Skills из .agents/skills/
+        - label: Для high/critical требуется human approval плана
