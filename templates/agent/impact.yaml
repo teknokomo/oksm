@@ -1,0 +1,28 @@
+# Шаблон impact analysis (заполняется до правок)
+change_id: "TASK-000"
+risk: low|medium|high|critical
+requested_outcome: ""
+affected:
+  requirements: []                # C-xx, docs sections, REQ-*
+  canonical_ids: []
+  fact_types: []
+  sot: []
+  docs: []
+  schemas: []
+  templates: []
+  validators: []
+  tests: []
+  examples: []
+  exec_entities: []
+  balance_models: []
+compatibility:
+  schema: compatible|potentially-breaking|breaking
+  data: ""
+  profile: ""
+provenance_required: true
+human_gates: []                   # например: [standard-steward-approve-plan]
+unknowns: []                      # TBD/assumption явно
+verification_plan:
+  l1_commands: []
+  semantic_review: true|false
+  independent_review_required: true|false

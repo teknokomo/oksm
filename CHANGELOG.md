@@ -5,6 +5,9 @@
 ## [Unreleased]
 
 ### Added
+- Агентская инфраструктура OKSM: компактный `AGENTS.md` (контракт `read/analyze/propose`, human gates, вертикальные срезы), `CLAUDE.md` (`@AGENTS.md`), `GEMINI.md`, `docs/agent-development.md`.
+- 14 MVP Agent Skills в `.agents/skills/` (core contract, impact analysis, SoT/ID, provenance, LinkML, requirements/traceability, OKSM-EXEC, OKSM-BALANCE, governance ADR/CR, conformance audit, reviewer, security/privacy, CI verification, IEO EEP-001), роли в `.agents/roles/`, стартовый eval-набор `.agents/evals/`.
+- Шаблоны агентского цикла `templates/agent/{task,impact,plan,review}`, L1-гейт `scripts/agent-guards/verify.py`, адаптер Claude Code `scripts/claude_skills_bridge.py`, CI GitHub Actions `.github/workflows/agent-guards.yml`.
 - Публичный каталог `research/` с очищенными исследовательскими приложениями (ненормативно): `research/2026-12-27-oksm-megaprojects-cyberplan-gosplan/` (обоснование docs/10–12, OKSM-EXEC и OKSM-BALANCE) и `research/2026-12-27-suzdal-interpretation-network/` (анализ применимости трактовочной сети, карта для OKSM и связь с EEP-001).
 - Нормативный раздел `docs/10-megaprojects-from-idea-to-parts.md`: лестница «от идеи к мельчайшим частям» (включая глобальные метапроекты и базу на Марсе), место мастер-планов/генпланов/ТЭО/BIM/ГИС в OKSM, сравнение с традиционным мастер-планом и ограничения подхода.
 - Контур **OKSM-EXEC** — `docs/11-portfolio-programme-project-management.md`: портфель → программа → проект → подпроект → пакет работ → задача/операция, WBS ≠ PBS, типизированные зависимости, вехи/Stage Gates, RACI/RAM, RAID, бюджетные линии, результаты и свидетельства приёмки, семантика `planned`/`baseline`/`forecast`/`actual`/`scenario`/`proposal`, цикл Plan → … → Rebaseline.

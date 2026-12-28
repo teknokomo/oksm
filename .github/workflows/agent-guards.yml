@@ -1,0 +1,25 @@
+name: Agent guards (L1)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  agent-guards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python3 -m pip install --quiet pyyaml
+      - name: Run L1 agent guards
+        run: python3 scripts/agent-guards/verify.py --json-out l1-report.json
+      - name: Upload L1 report
+        uses: actions/upload-artifact@v4
+        with:
+          name: l1-report
+          path: l1-report.json

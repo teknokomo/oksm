@@ -120,6 +120,9 @@ oksm/
 ├── templates/               # document, registry, WBS, Stage Gate, RACI, balance, scenario and norm templates
 ├── profiles/README.md       # where territory profiles live (first: OMSK-MEA in oksm-omsk)
 ├── validators/validate.py   # standard/profile/implementation checks
+├── scripts/agent-guards/    # L1 gates for AI-agent development (verify.py)
+├── .agents/                 # portable Agent Skills, role contracts and eval starters
+├── templates/agent/         # task / impact / plan / review templates for agent workflow
 ├── examples/                # example notations, ID/provenance, delivery and balance fragments
 ├── research/                # non-normative research annexes: methodology basis, reviews, sources
 ├── experimental/            # informative Experimental Extension Patterns (not part of conformance)
@@ -173,6 +176,7 @@ The [`experimental/`](experimental/README.md) directory contains **Experimental 
 - OKSM-BALANCE — economy, resources and planning balances: [`docs/12-economic-balances.md`](docs/12-economic-balances.md)
 - OMSK-MEA profile and reference implementation: [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk)
 - Profile directory guide: [`profiles/README.md`](profiles/README.md)
+- AI-agent development guide and contract: [`docs/agent-development.md`](docs/agent-development.md), [`.agents/README.md`](.agents/README.md)
 - Research annexes (non-normative): [`research/README.md`](research/README.md)
 - Experimental extension patterns (informative): [`experimental/README.md`](experimental/README.md)
 - Agent instructions: [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md)

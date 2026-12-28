@@ -1,0 +1,16 @@
+# Шаблон постановки задачи/CR для OKSM
+change_id: "TASK-000"             # или CR-000
+title: ""
+requested_by: ""                  # роль/имя (без секретов/ПДн)
+date: "YYYY-MM-DD"
+type: docs|schema|template|validator|tests|profile|research|other
+goal: ""                          # проверяемый результат
+scope:
+  in: []
+  out: []
+constraints: []                   # например: не менять территориальную специфику ядра
+acceptance_criteria: []           # проверяемые критерии готовности
+affected_guess: []                # предварительные docs/schema/templates/IDs/C-xx
+risk_guess: low|medium|high|critical
+human_approval_required: true|false
+notes: ""

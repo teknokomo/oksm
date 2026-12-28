@@ -7,3 +7,8 @@ venv/
 # Local files
 .DS_Store
 *.local.json
+
+# Generated Claude Code skills adapter and local agent artifacts
+/.claude/skills/
+/.cache/
+/l1-report.json

@@ -120,6 +120,9 @@ oksm/
 ├── templates/               # шаблоны документов, реестров, WBS, Stage Gate, RACI, балансов, сценариев и нормативов
 ├── profiles/README.md       # где живут профили территорий (первый: OMSK-MEA в oksm-omsk)
 ├── validators/validate.py   # проверки стандарта/профиля/реализации
+├── scripts/agent-guards/    # L1-гейты агентской разработки (verify.py)
+├── .agents/                 # переносимые Agent Skills, контракты ролей и стартовые evals
+├── templates/agent/         # шаблоны task / impact / plan / review для агентского цикла
 ├── examples/                # примеры нотаций, ID/provenance, фрагменты управления и балансов
 ├── research/                # ненормативные исследовательские приложения: обоснования, обзоры, источники
 ├── experimental/            # информационные экспериментальные паттерны расширения (вне conformance)
@@ -173,6 +176,7 @@ python3 validators/validate.py project ../oksm-omsk/omsk-meta-core --profile ../
 - OKSM-BALANCE — экономика, ресурсы и плановые балансы: [`docs/12-economic-balances.md`](docs/12-economic-balances.md)
 - Профиль OMSK-MEA и эталонная реализация: [`teknokomo/oksm-omsk`](https://github.com/teknokomo/oksm-omsk)
 - Гид по каталогу профилей: [`profiles/README.md`](profiles/README.md)
+- Руководство и контракт агентской разработки: [`docs/agent-development.md`](docs/agent-development.md), [`.agents/README.md`](.agents/README.md)
 - Исследовательские приложения (ненормативно): [`research/README.md`](research/README.md)
 - Экспериментальные паттерны расширения (информационно): [`experimental/README.md`](experimental/README.md)
 - Инструкции для агентов: [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md)

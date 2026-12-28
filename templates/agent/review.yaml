@@ -1,0 +1,22 @@
+# Шаблон отчёта независимого ревьюера
+review_version: 1
+change_id: "TASK-000"
+reviewer:
+  role: oksm-reviewer
+  independent_from_maker: true    # обязательно true для L2+
+  context: separate-session       # отдельная сессия/субагент/человек
+date: "YYYY-MM-DD"
+evidence_checked:
+  diff: true
+  impact: true
+  l1_report: "l1-report.json"     # путь/вложение
+  docs_references: []
+findings:
+  - severity: Blocker|Critical|Major|Minor|Note
+    file: ""
+    line: 0
+    issue: ""
+    evidence: ""
+    required_fix: ""
+verdict: approve|request_changes|reject
+notes: ""
